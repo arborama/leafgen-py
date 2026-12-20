@@ -80,20 +80,23 @@ sub-branch and compass direction. `prevent_intersections` and
 
 ## How close is it to LeafGen?
 
-The port follows the original line by line, including behaviour that looks
-unintended but changes results, so that its output matches LeafGen's
-distributionally. Kept as in LeafGen v1.0.0, for example:
+The port follows LeafGen v1.0.0 closely. The distributional test below
+checks how closely the outputs agree. Behaviours retained include
 
 - the tree bounding box adds the cylinder radius to both corners;
 - the "maximum petiole length" used to size the voxel grid is a squared length;
 - split cylinders get the relative-position step, not the cumulative value;
 - the mean leaf size of the `uniform` size distribution is `(b - a) / 2`;
 - the `nBins` options are tested under one field name and read under another;
-- leaf parent indices are mapped through the un-shuffled list (metadata only);
-- a leaf retried in the same voxel can be tested against the leaf neighbours
-  found for an earlier voxel.
+- leaf parent indices are mapped through the un-shuffled list (metadata only).
 
-Differences that remain:
+The following differences matter when reproducing the comparisons.
+
+- **Leaf neighbours.** The initial port retained the original neighbour
+  reuse behaviour. During Wytham validation two accepted leaves intersected
+  earlier leaves that were missing from the search. From a3c1f17 the port
+  checks which voxel the leaf list came from independently of the cylinder
+  list. The Octave reference keeps the original behaviour.
 
 - **Random numbers.** The port uses numpy's generator, so a run with a given
   seed does not reproduce a MATLAB or Octave run leaf for leaf. Equivalence is
@@ -111,9 +114,9 @@ Differences that remain:
 
 ## Validation
 
-The port was tested against LeafGen's own output with the test written for
+The initial port was tested against LeafGen's own output with the test written for
 the Arborama calibration study before any result was seen. The scripts are in
-`validation/`; `validation/run_all.sh` repeats the whole test.
+`validation/`; `validation/run_all.sh` repeats the original example test with the current port.
 
 **Reference.** LeafGen v1.0.0, unmodified in method, run in GNU Octave 10.3.0
 on LeafGen's example tree (`src/example-data/ExampleQSM.mat`) with the
@@ -212,8 +215,10 @@ Leaf area per 1 m height band agrees to within 0.1 m² in every band.
 
 The [five-tree procedure](validation/WYTHAM.md) uses the same checks on
 optimised run 1 for five Wytham development trees, with spherical inclination
-and tree-specific area targets. All five must pass. The example result alone
-does not establish suitability for Arborama's F1 simulations.
+and tree-specific area targets. **The port did not pass the complete F1
+test.** Three of the five development trees passed after the neighbour
+correction. Both implementations fell short of the set area on two trees.
+See the [initial results and retest](validation/WYTHAM.md#development-results).
 
 ## Tests
 

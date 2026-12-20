@@ -38,3 +38,49 @@ library. The driver checks this before launching the two queues. The five
 comparison.json files record the individual checks, including both sets of
 realised areas. A completed job can fail the scientific test. Read summary.json
 for the five verdicts. A missing summary means the test is incomplete.
+
+## Development results
+
+21 December 2026. The port **did not pass** the complete validation.
+The Nectar runs used GNU Octave 10.3.0, Python 3.12.15, NumPy 2.5.5,
+SciPy 1.18.1 and [LeafGen v1.0.0](https://doi.org/10.5281/zenodo.15518679).
+All runs used intersection prevention and LeafGen's default oversampling
+factor of two. There were ten runs per implementation on each tree. The
+initial Python run used the port at 0e013d1 with the F1 driver, recorded at
+da015f9. Rescoring all 100 saved outputs with da015f9 reproduced every
+comparison. The 50 Octave reference files remained unchanged for the retest.
+
+| Tree | Initial failures | Retest at a3c1f17 | Area set (m²) | Port after correction (m²) | Octave (m²) |
+| --- | --- | --- | ---: | ---: | ---: |
+| 927e | None | Pass | 64.164 | 64.164–64.168 | 64.164–64.166 |
+| 416a | Intersection | Pass | 103.672 | 103.672–103.675 | 103.672–103.675 |
+| 1390b | Area | Area fails | 85.637 | 50.119–51.351 | 50.428–51.315 |
+| 1179 | None | Pass | 37.474 | 37.474–37.478 | 37.474–37.479 |
+| 727 | Area and intersection | Area fails | 90.467 | 87.976–89.281 | 87.758–89.034 |
+
+The full comparisons are in `results/wytham_<id>.json` and
+`results/wytham_<id>_corrected.json`. The corrected demo passed all
+checks (`results/demo_corrected.json`). The earlier demo and negative
+controls remain the results of the original port.
+
+Both initial intersection failures involved seed 103. Independent mesh
+tests identified zero-based leaf pairs 11156 and 16738 on 416a, and
+4178 and 15073 on 727. Replaying each seed produced identical geometry.
+In both cases the earlier leaf belonged to the correct voxel neighbourhood
+and triggered the direct triangle test, but was absent from the candidate
+list. A cylinder rejection in a new voxel could advance the remembered
+voxel before its leaf list was fetched. A retry in that voxel could then
+use the previous voxel's list. This behaviour was retained from v1.0.0
+in the initial port. The correction tracks the last leaf lookup separately.
+It deliberately differs from the reference on this code path. The original
+Octave implementation and the validation rules have not been edited.
+
+In the rerun, 50 Python development outputs and ten demo outputs were
+generated anew. All five development trees passed all distribution, count,
+voxel and intersection checks. The set area must be reached within 1% in
+**every** port run. All ten port runs on each of 1390b and 727 fell short,
+with maximum relative shortfalls of 41.47% and 2.75%. LeafGen can exhaust
+the finite candidate list before reaching the set area. The same shortfalls
+occurred in the reference range. A switch to Octave will not by itself make
+the achieved area equal to the requested area. No tree was replaced and no
+area target, distribution, seed or threshold was adjusted.
