@@ -1,0 +1,53 @@
+"""Small synthetic checks of the validation inputs, never scored trees."""
+
+from pathlib import Path
+import sys
+
+import numpy as np
+import pytest
+from scipy.io import savemat
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "validation"))
+import compare
+import run_wytham
+from leafgen import QSMBCylindrical
+
+
+def test_cylinder_conversion(tmp_path):
+    raw, dest = tmp_path / "old.mat", tmp_path / "new.mat"
+    cib = np.empty((2, 1), dtype=object)
+    cib[0, 0], cib[1, 0] = [1, 2], [3]
+    m = dict(
+        Sta=[[10, 11, -3], [10, 11, -2], [10, 11, -1]],
+        Axe=[[0, 0, 1], [0, 0, 1], [1, 0, 0]],
+        Rad=[[0.1], [0.09], [0.04]],
+        Len=np.ones((3, 1)),
+        CPar=[[0], [1], [2]],
+        Added=[[0], [0], [1]],
+        BoC=[[1, 0, 1], [1, 0, 2], [2, 1, 1]],
+        CiB=cib,
+    )
+    savemat(raw, m)
+    assert run_wytham.convert(raw, dest) == 3
+    q = QSMBCylindrical.from_mat(dest)
+    np.testing.assert_array_equal(q.cylinder_start_point, m["Sta"])
+    np.testing.assert_array_equal(q.cylinder_added, [False, False, True])
+    m["CPar"][1] = [3]
+    savemat(raw, m)
+    with pytest.raises(ValueError, match="topology"):
+        run_wytham.convert(raw, dest)
+
+
+def test_spherical_still_checks_other_targets():
+    demo, f1 = [compare.target_cdfs(k, None) for k in ("demo", "f1")]
+    assert set(f1) == set(demo) == {"inclination", "rel_height", "azimuth", "leaf_area"}
+    x = np.array([0.0, np.pi / 3, np.pi / 2])
+    np.testing.assert_allclose(f1["inclination"](x), [0.0, 0.5, 1.0])
+    for k in ("rel_height", "azimuth", "leaf_area"):
+        np.testing.assert_array_equal(f1[k](x), demo[k](x))
+
+
+def test_require_all_seeds():
+    with pytest.raises(ValueError, match="seeds"):
+        compare.check_f1_seeds([{"seed": 1}] * 10, [{"seed": s} for s in range(101, 111)])
+    compare.check_f1_seeds([{"seed": s} for s in range(1, 11)], [{"seed": s} for s in range(101, 111)])

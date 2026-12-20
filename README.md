@@ -208,13 +208,12 @@ pooled reference heights is 0.0020 against a pair 95th percentile of 0.0104.
 Leaf area per 1 m height band agrees to within 0.1 m² in every band.
 (`validation/results/demo_supplementary_*.json`)
 
-### Not yet tested
+### Wytham Woods development test
 
-The Arborama calibration study also requires the same test on five Wytham
-Woods development trees with the study's F1 settings. That part has not been
-run: the development trees are not drawn yet and the F1 settings other than
-the spherical inclination are not fixed yet. `validation/compare.py --targets
-f1` holds the spherical inclination target for that run.
+The [five-tree procedure](validation/WYTHAM.md) uses the same checks on
+optimised run 1 for five Wytham development trees, with spherical inclination
+and tree-specific area targets. All five must pass. The example result alone
+does not establish suitability for Arborama's F1 simulations.
 
 ## Tests
 

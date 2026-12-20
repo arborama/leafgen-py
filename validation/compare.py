@@ -183,8 +183,8 @@ def target_cdfs(name: str, frame: TreeFrame) -> dict:
         mu, sd = 0.004, 0.00025
         dens = lambda x: np.where(x > 0, x * np.exp(-0.5 * ((x - mu) / sd) ** 2), 0.0)  # noqa: E731
         out["leaf_area"] = numeric_cdf(dens, 0, mu + 12 * sd)
-    elif name.startswith("f1"):
-        # F1 sets only the inclination (spherical); other targets come from A0
+    elif name == "f1":
+        out = target_cdfs("demo", frame)
         out["inclination"] = lambda x: 1 - np.cos(np.clip(x, 0, np.pi / 2))
     else:
         raise ValueError(name)
@@ -258,6 +258,12 @@ def intersecting_pairs(v: dict) -> int:
 
 
 # ------------------------------------------------------------------- main
+def check_f1_seeds(refs, ports):
+    if (sorted(r["seed"] for r in refs) != list(range(1, 11))
+            or sorted(p["seed"] for p in ports) != list(range(101, 111))):
+        raise ValueError("F1 requires reference seeds 1–10 and port seeds 101–110")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--qsm", required=True)
@@ -275,6 +281,8 @@ def main(argv=None):
     port_paths = sorted(glob.glob(a.port))
     refs = [load_run(p) for p in ref_paths]
     ports = [load_run(p) for p in port_paths]
+    if a.targets == "f1":
+        check_f1_seeds(refs, ports)
     rv = [leaf_values(r, frame) for r in refs]
     pv = [leaf_values(r, frame) for r in ports]
     tg = target_cdfs(a.targets, frame)

@@ -8,7 +8,7 @@
 % This file is part of leafgen-py; GPL-3.0-or-later.
 %
 % Usage (octave-cli): run_reference_demo(srcdir, seed, outfile)
-function run_reference_demo(srcdir, seed, outfile)
+function run_reference_demo(srcdir, seed, outfile, filename, area)
   olddir = pwd();
   cd(srcdir);
   addpath(fullfile(srcdir, "qsm-direct-method"));
@@ -18,7 +18,9 @@ function run_reference_demo(srcdir, seed, outfile)
   rand("state", seed);
   randn("state", seed);
 
-  filename = "example-data/ExampleQSM.mat";
+  if nargin == 3
+    filename = "example-data/ExampleQSM.mat";
+  end
   QSM = importdata(filename);
 
   % ---- settings copied verbatim from main_qsm_direct.m (v1.0.0) ----
@@ -44,6 +46,11 @@ function run_reference_demo(srcdir, seed, outfile)
   totalLeafArea = 50;
   % ------------------------------------------------------------------
 
+  if nargin == 5
+    TargetDistributions.dTypeLODinc = 'spherical';
+    TargetDistributions.fun_pLODinc = @(h,d,c) [];
+    totalLeafArea = area;
+  end
   t0 = tic();
   [Leaves, QSMbc] = generate_foliage_qsm_direct(QSM, TargetDistributions, ...
                                                 LeafProperties, totalLeafArea);
