@@ -1,6 +1,7 @@
 """Run the five-tree development comparison. See WYTHAM.md for inputs and settings."""
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import argparse
 import hashlib
 import json
 import os
@@ -59,7 +60,7 @@ def convert(raw, dest):
     return n
 
 
-def verify_inputs():
+def verify_inputs(factor=2):
     rows = json.loads(Path("raw/pilot.json").read_text())
     if [r["id"] for r in rows] != PILOT or any(r["group"] != "development" for r in rows):
         raise ValueError("expected the five development trees only")
@@ -77,9 +78,13 @@ def verify_inputs():
     ]
     stamp = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
     stamp["pilot"] = rows
+    stamp["oversampling_factor"] = factor
     lock = Path("inputs.json")
     if lock.exists() and json.loads(lock.read_text()) != stamp:
         raise ValueError("changed inputs, use a fresh work directory")
+    if not lock.exists():
+        if any(list(Path(k).glob("ref*.mat")) or list(Path(k).glob("port*.npz")) for k in PILOT):
+            raise ValueError("refusing untracked runs in a new work directory")
     for row in rows:
         key = row["id"]
         raw = Path("raw") / (key + ".mat")
@@ -92,7 +97,7 @@ def verify_inputs():
     return rows
 
 
-def seed_run(row, seed):
+def seed_run(row, seed, factor=2):
     key = row["id"]
     folder = WORK / key
     qsm = folder / "qsm.mat"
@@ -108,7 +113,7 @@ def seed_run(row, seed):
 
             expr = (
                 f"run_reference_demo('{quote(OCTAVE / 'src')}', {seed}, "
-                f"'{quote(temp)}', '{quote(qsm)}', {area})"
+                f"'{quote(temp)}', '{quote(qsm)}', {area}, {factor})"
             )
             cmd = ["octave-cli", "--no-init-file", "--eval", expr]
         else:
@@ -122,16 +127,18 @@ def seed_run(row, seed):
                 "f1",
                 qsm,
                 str(area),
+                str(factor),
             ]
         with out.with_suffix(".log").open("w") as log:
             subprocess.run(cmd, cwd=HERE / "octave", stdout=log, stderr=subprocess.STDOUT, check=True)
     data = temp if not out.exists() else out
     if ref:
-        got = loadmat(data, variable_names=["seed"])["seed"].item()
+        record = loadmat(data, variable_names=["seed", "oversampling_factor", "requested_area"])
+        got = tuple(record[name].item() for name in ("seed", "oversampling_factor", "requested_area"))
     else:
-        with np.load(data) as f:
-            got = f["seed"].item()
-    if got != seed:
+        with np.load(data) as record:
+            got = tuple(record[name].item() for name in ("seed", "oversampling_factor", "requested_area"))
+    if got != (seed, factor, area):
         raise ValueError(data)
     if data == temp:
         temp.replace(out)
@@ -171,8 +178,14 @@ def compare(row):
 
 def main():
     os.environ.update(OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
-    rows = verify_inputs()
-    if "--prepare" in sys.argv:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prepare", action="store_true")
+    parser.add_argument("--factor", type=int, default=2, help="LeafGen OverSamplingFactor for both arms")
+    args = parser.parse_args()
+    if args.factor < 2:
+        parser.error("factor must be an integer above one")
+    rows = verify_inputs(args.factor)
+    if args.prepare:
         return
     # Check the Octave installation before starting either batch.
     subprocess.run(
@@ -182,9 +195,9 @@ def main():
     done = dict.fromkeys(PILOT, 0)
     with ThreadPoolExecutor(12) as ref, ThreadPoolExecutor(2) as port:
         tasks = [
-            pool.submit(seed_run, row, seed + offset)
+            pool.submit(seed_run, row, seed + offset, args.factor)
             for pool, offset in ((ref, 0), (port, 100))
-            for row in sorted(rows, key=lambda x: x["area"])
+            for row in sorted(rows, key=lambda x: (x["id"] != "1390b", -x["area"]))
             for seed in range(1, 11)
         ]
         for future in as_completed(tasks):

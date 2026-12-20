@@ -64,6 +64,8 @@ def load_run(path: str) -> dict:
         "leaf_area_total": float(np.asarray(d["leaf_area_total"])),
         "leaf_count": int(np.asarray(d["leaf_count"])),
         "seed": int(np.asarray(d["seed"])),
+        "oversampling_factor": float(np.asarray(d.get("oversampling_factor", 2)).item()),
+        "requested_area": float(np.asarray(d["requested_area"]).item()) if "requested_area" in d else None,
         "path": path,
     }
     return out
@@ -264,6 +266,17 @@ def check_f1_seeds(refs, ports):
         raise ValueError("F1 requires reference seeds 1–10 and port seeds 101–110")
 
 
+def check_f1_settings(runs, area):
+    """Historical outputs predate the settings fields and used the default factor two."""
+    factors = {r["oversampling_factor"] for r in runs}
+    if len(factors) != 1 or not all(math.isfinite(x) and x > 1 for x in factors):
+        raise ValueError("inconsistent oversampling factors")
+    factor = factors.pop()
+    if any(r["requested_area"] != area and not (factor == 2 and r["requested_area"] is None) for r in runs):
+        raise ValueError("wrong requested area")
+    return factor
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--qsm", required=True)
@@ -283,12 +296,15 @@ def main(argv=None):
     ports = [load_run(p) for p in port_paths]
     if a.targets == "f1":
         check_f1_seeds(refs, ports)
+        factor = check_f1_settings(refs + ports, a.total_area)
     rv = [leaf_values(r, frame) for r in refs]
     pv = [leaf_values(r, frame) for r in ports]
     tg = target_cdfs(a.targets, frame)
     res: dict = {"label": a.label, "n_ref": len(refs), "n_port": len(ports),
                  "ref_files": ref_paths, "port_files": port_paths,
                  "tree_z0": frame.z0, "tree_z1": frame.z1, "crown_radius": frame.crown_radius}
+    if a.targets == "f1":
+        res["oversampling_factor"] = factor
     checks = {}
 
     # 1. total leaf area

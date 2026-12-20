@@ -84,3 +84,27 @@ the finite candidate list before reaching the set area. The same shortfalls
 occurred in the reference range. A switch to Octave will not by itself make
 the achieved area equal to the requested area. No tree was replaced and no
 area target, distribution, seed or threshold was adjusted.
+
+## Development follow-up, 21 December 2026
+
+The original test remains recorded above. Section 7.1 fixes the area,
+inclination, trees and acceptance test. Implementation settings are
+recorded before A0. To test candidate exhaustion, use the published
+`OverSamplingFactor` option with **8 for both implementations on all
+five development trees**. Keep all seeds, QSMs, distributions, collision
+checks and scoring rules unchanged. Retain two for the published demo.
+This is a development choice made after seeing the earlier failures.
+
+In local exploratory diagnostics using seed 101, factor four reached
+90.471 m² on 727 and 68.169 m² on 1390b. Factor eight reached 85.637 m²
+on 1390b after trying 149,215 of 170,577 candidates. A separate diagnostic
+with a wider height distribution (beta 8,3) and factor two reached 85.059 m².
+It would change the height target and was discarded. These diagnostics
+are excluded from scoring. Only matched runs on the study instance count.
+
+Use a fresh working directory beside the two original checkouts, with
+the same verified raw files, and run
+`python -I /path/to/validation/run_wytham.py --factor 8`.
+The factor scales the proposed area budget, not the requested leaf area.
+The driver records it with the requested area in each output, locks the
+working directory to these settings and rejects mismatched comparisons.

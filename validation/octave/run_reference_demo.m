@@ -8,7 +8,7 @@
 % This file is part of leafgen-py; GPL-3.0-or-later.
 %
 % Usage (octave-cli): run_reference_demo(srcdir, seed, outfile)
-function run_reference_demo(srcdir, seed, outfile, filename, area)
+function run_reference_demo(srcdir, seed, outfile, filename, area, factor)
   olddir = pwd();
   cd(srcdir);
   addpath(fullfile(srcdir, "qsm-direct-method"));
@@ -46,14 +46,18 @@ function run_reference_demo(srcdir, seed, outfile, filename, area)
   totalLeafArea = 50;
   % ------------------------------------------------------------------
 
-  if nargin == 5
+  if nargin < 6
+    factor = 2;
+  end
+  if nargin >= 5
     TargetDistributions.dTypeLODinc = 'spherical';
     TargetDistributions.fun_pLODinc = @(h,d,c) [];
     totalLeafArea = area;
   end
   t0 = tic();
   [Leaves, QSMbc] = generate_foliage_qsm_direct(QSM, TargetDistributions, ...
-                                                LeafProperties, totalLeafArea);
+                                                LeafProperties, totalLeafArea, ...
+                                                'OverSamplingFactor', factor);
   elapsed = toc(t0);
 
   [V, F] = Leaves.compute_geometry(false);
@@ -69,6 +73,8 @@ function run_reference_demo(srcdir, seed, outfile, filename, area)
   out.vertices = V;
   out.faces = F;
   out.seed = seed;
+  out.oversampling_factor = factor;
+  out.requested_area = totalLeafArea;
   out.elapsed_s = elapsed;
   out.octave_version = OCTAVE_VERSION;
   cd(olddir);

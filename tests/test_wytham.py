@@ -51,3 +51,16 @@ def test_require_all_seeds():
     with pytest.raises(ValueError, match="seeds"):
         compare.check_f1_seeds([{"seed": 1}] * 10, [{"seed": s} for s in range(101, 111)])
     compare.check_f1_seeds([{"seed": s} for s in range(1, 11)], [{"seed": s} for s in range(101, 111)])
+
+
+def test_factor_and_area_must_match():
+    original = {"oversampling_factor": 2, "requested_area": None}
+    new = {"oversampling_factor": 8, "requested_area": 50.0}
+    assert compare.check_f1_settings([original, original], 50.0) == 2
+    assert compare.check_f1_settings([new, new], 50.0) == 8
+    with pytest.raises(ValueError, match="factors"):
+        compare.check_f1_settings([original, new], 50.0)
+    with pytest.raises(ValueError, match="area"):
+        compare.check_f1_settings([new, dict(new, requested_area=None)], 50.0)
+    with pytest.raises(ValueError, match="area"):
+        compare.check_f1_settings([new], 51.0)

@@ -3,7 +3,7 @@
 Usage: python -I validation/run_port_demo.py <leafgen src dir> <seed> <out.npz> [variant]
 
 variant (optional):
-  f1 QSM.mat AREA  Wytham validation with spherical inclination
+  f1 QSM.mat AREA [FACTOR]  Wytham validation with spherical inclination
   no_prevention   leaves placed without the intersection checks
   uniform_inc     uniform instead of de Wit leaf inclination
 
@@ -40,9 +40,12 @@ def main(srcdir: str, seed: int, out: str, variant: str = "", *args) -> None:
     filename = Path(srcdir) / "example-data" / "ExampleQSM.mat"
     total = DEMO_TOTAL_LEAF_AREA
     target = dict(DEMO_TARGET)
+    factor = 2
     prevent = True
     if variant == "f1":
-        filename, area = args
+        filename, area, *extra = args
+        if extra:
+            (factor,) = map(int, extra)
         total = float(area)
         target.update(dTypeLODinc="spherical", fun_pLODinc=lambda h, d, c: [])
     elif variant == "no_prevention":
@@ -55,13 +58,19 @@ def main(srcdir: str, seed: int, out: str, variant: str = "", *args) -> None:
     t0 = time.time()
     leaves, _ = leafgen.generate_foliage_qsm_direct(qsm, target, DEMO_LEAF_PROPERTIES,
                                                     total, seed=seed,
-                                                    prevent_intersections=prevent)
+                                                    prevent_intersections=prevent,
+                                                    oversampling_factor=factor)
     el = time.time() - t0
     arr = leafgen.leaves_to_arrays(leaves)
     arr["seed"] = seed
     arr["elapsed_s"] = el
     arr["port_version"] = leafgen.__version__
     arr["variant"] = variant
+    if variant == "f1":
+        arr["oversampling_factor"] = factor
+        arr["requested_area"] = total
+        arr["candidates"] = len(leaves.configs_tried)
+        arr["attempted"] = np.count_nonzero(leaves.configs_tried >= 0)
     np.savez_compressed(out, **arr)
     print(f"seed {seed}: {leaves.leaf_count} leaves, area {leaves.leaf_area:.6f}, {el:.1f} s")
 
