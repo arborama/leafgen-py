@@ -1,0 +1,99 @@
+diff --git a/src/common-functions/preprocess_cylinders.m b/src/common-functions/preprocess_cylinders.m
+index fc6b721..3fe70aa 100644
+--- a/src/common-functions/preprocess_cylinders.m
++++ b/src/common-functions/preprocess_cylinders.m
+@@ -90,8 +90,8 @@ midPoint = startPoint + 0.5.*cylLength.*cylAxis;
+ endPoint = startPoint + cylLength.*cylAxis;
+ 
+ % Maximum and minimum height of a cylinder
+-maxHeight = max([startPoint(:,3) midPoint(:,3) endPoint(:,3)],[],'all');
+-minHeight = min([startPoint(:,3) midPoint(:,3) endPoint(:,3)],[],'all');
++maxHeight = max(reshape([startPoint(:,3) midPoint(:,3) endPoint(:,3)],[],1));
++minHeight = min(reshape([startPoint(:,3) midPoint(:,3) endPoint(:,3)],[],1));
+ 
+ % Total number of cylinders before preprocessing
+ nCyl = size(cylLength,1);
+@@ -128,10 +128,10 @@ for iCyl = 1:nCyl
+     end
+ 
+     % Check if cylinder is too long or too short
+-    if lengthType == "absolute"
++    if strcmp(lengthType,"absolute")
+         cylTooLong  = (cylLength(iCyl) > lMax);
+         cylTooShort = (cylLength(iCyl) < lMin);
+-    elseif lengthType == "relative branch"
++    elseif strcmp(lengthType,"relative branch")
+         if indexInBranch(iCyl) == 1
+             cylRelLen = relativePosition(iCyl);
+         else
+@@ -143,18 +143,18 @@ for iCyl = 1:nCyl
+     
+     % Cut too long cylinders into multiple shorter ones
+     if cylTooLong == true
+-        if lengthType == "absolute"
++        if strcmp(lengthType,"absolute")
+             k = ceil(cylLength(iCyl)/lMax);
+-        elseif lengthType == "relative branch"
++        elseif strcmp(lengthType,"relative branch")
+             k = ceil(cylRelLen/lMax);
+         end
+         newLen = cylLength(iCyl)/k;
+         % Make sure the cylinders are longer than the minimum required
+         % lenght, otherwise accept the original cylinder
+         longerThanMinimum = false;
+-        if lengthType == "absolute"
++        if strcmp(lengthType,"absolute")
+             longerThanMinimum = (newLen > lMin);
+-        elseif lengthType == "relative branch"
++        elseif strcmp(lengthType,"relative branch")
+             longerThanMinimum = (cylRelLen/k > lMin);
+         end
+         if longerThanMinimum == true
+@@ -235,9 +235,9 @@ for iCyl = 1:nCyl
+         ii = iCyl;
+         % Combine cylinders until minimum length is achieved or the
+         % cylinders in branch run out
+-        if lengthType == "absolute"
++        if strcmp(lengthType,"absolute")
+             combLenUnderMin = (combLen < lMin);
+-        elseif lengthType == "relative branch"
++        elseif strcmp(lengthType,"relative branch")
+             branchLength = sum(cylLength(branchIndex == biCyl));
+             combLenUnderMin = (combLen/branchLength < lMin);
+         end
+@@ -247,9 +247,9 @@ for iCyl = 1:nCyl
+             % Combine next cylinder
+             combLen = combLen + cylLength(ii);
+             % Check if combined length is still under minimum length
+-            if lengthType == "absolute"
++            if strcmp(lengthType,"absolute")
+                 combLenUnderMin = (combLen < lMin);
+-            elseif lengthType == "branch relative"
++            elseif strcmp(lengthType,"branch relative")
+                 combLenUnderMin = (combLen/branchLength < lMin);
+             end
+             % Update branch index of the next cylinder
+diff --git a/src/qsm-direct-method/check_inputs_direct.m b/src/qsm-direct-method/check_inputs_direct.m
+index ae04250..a648db9 100644
+--- a/src/qsm-direct-method/check_inputs_direct.m
++++ b/src/qsm-direct-method/check_inputs_direct.m
+@@ -51,8 +51,8 @@ fieldNamesTar = ["dTypeLADDh", ...
+                  "fun_pLSD", ...
+                   ];
+ for iField = 1:length(fieldCheckTar)
+-    assert(fieldCheckTar(iField),"TargetDistributions."...
+-           +fieldNamesTar(iField)+" is missing.")
++    % Octave compatibility: string "+" concatenation replaced (message only)
++    assert(fieldCheckTar(iField),"TargetDistributions field number %d is missing.",iField)
+ end
+ 
+ %% Check the validity of LADD distribution names and parameters
+@@ -254,7 +254,7 @@ end
+ if size(LeafProperties.triangles,2) ~= 3
+     error("LeafProperties.triangles should have a size (nTriangles x 3).")
+ end
+-if max(LeafProperties.triangles,[],'all') > size(LeafProperties.vertices,1)
++if max(LeafProperties.triangles(:)) > size(LeafProperties.vertices,1)
+     error("LeafProperties.triangles refers to too large vertice indices.")
+ end
+ if any(LeafProperties.petioleLengthLimits < 0) || ...

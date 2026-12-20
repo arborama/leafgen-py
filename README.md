@@ -1,0 +1,239 @@
+# leafgen-py
+
+An **unofficial** Python port of the QSM direct method of
+[LeafGen](https://github.com/InverseTampere/leafgen), the MATLAB package by
+Mönkkönen, Van den Broeck, Ali-Löytty, Calders and Raumonen for generating
+foliage on 3D tree models. It needs only numpy and scipy.
+
+This port is not made, endorsed or checked by the LeafGen authors. Please cite
+their paper and code release (see [Credit](#credit)), not this port alone.
+
+Ported from LeafGen **v1.0.0** (commit `186efb82efe69fef190fa14625f0110ee4d857ba`).
+
+## Licence
+
+LeafGen is free software under the GNU General Public License, version 3 or
+(at your option) any later version. This port is a translation of LeafGen's
+code, so it is a derivative work and carries the same licence:
+**GPL-3.0-or-later** (see `LICENSE` and `NOTICE`). It must not be merged into
+code under a licence that is incompatible with the GPL.
+
+## What is ported
+
+Only what LeafGen's **QSM direct method** needs (`generate_foliage_qsm_direct`):
+
+| LeafGen file(s) | Port |
+|---|---|
+| `qsm-direct-method/generate_foliage_qsm_direct.m`, `sample_leaf_sizes.m`, `sample_leaf_orientations.m`, `add_leaves_qsm.m`, `check_inputs_direct.m` | `leafgen/direct.py`, checks in `leafgen/distributions.py` |
+| `common-functions/fun_leaf_area_density.m`, `generate_bin_edges.m` (equal-width bins), `fun_leaf_orientation.m` | `leafgen/distributions.py` |
+| `common-functions/preprocess_cylinders.m`, `calculate_relative_distance_along_subbranch.m`, `calculate_compass_direction.m` | `leafgen/cylinders.py` |
+| `common-functions/rotation_matrix.m` | `leafgen/geometry.py` |
+| `classes/@QSMBCylindrical` (construction from a TreeQSM struct, uncompress, `get_block_properties`, `toVoxels`, `cylinder_triangle_intersect`) | `leafgen/qsm.py` |
+| `classes/@CubeVoxelization` | `leafgen/voxel.py` |
+| `classes/@LeafModelTriangle` (add, intersect, geometry), OBJ export | `leafgen/leaves.py`, `leafgen/io.py` |
+
+Options covered:
+
+- leaf area density (LADD): relative height and relative distance along the
+  sub-branch as `uniform`, `polynomial`, `polynomialmixture`, `weibull`,
+  `weibullmixture`, `beta`, `betamixture`; compass direction as `uniform`,
+  `vonmises`, `vonmisesmixture`;
+- leaf inclination: `uniform`, `spherical`, `dewit`, `beta`, `constant`;
+  leaf azimuth: `uniform`, `vonmises`, `constant`;
+- leaf size: `constant`, `uniform`, `normal`;
+- any triangle-mesh leaf shape, petiole length limits, intersection
+  prevention on or off, and the oversampling factor.
+
+Not ported: the canopy hull method, the leaf cylinder library method,
+phyllotaxis, user-given petiole direction distributions, the plotting
+functions, and the QSM export functions.
+
+## Use
+
+```python
+import numpy as np
+import leafgen
+
+qsm = leafgen.QSMBCylindrical.from_mat("ExampleQSM.mat")   # a TreeQSM .mat file
+leaf = {
+    "vertices": [[0, 0, 0], [-0.04, 0.02, 0], [0, 0.10, 0], [0.04, 0.02, 0]],
+    "triangles": [[1, 2, 3], [1, 3, 4]],          # 1-based, as in LeafGen
+    "petioleLengthLimits": [0.08, 0.10],
+}
+target = {
+    "dTypeLADDh": "beta", "pLADDh": [22, 3],
+    "dTypeLADDd": "weibull", "pLADDd": [3.3, 2.8],
+    "dTypeLADDc": "vonmises", "pLADDc": [5 / 4 * np.pi, 0.1],
+    "dTypeLODinc": "spherical", "fun_pLODinc": lambda h, d, c: [],
+    "dTypeLODaz": "uniform", "fun_pLODaz": lambda h, d, c: [],
+    "dTypeLSD": "normal", "fun_pLSD": lambda h, d, c: [0.004, 0.00025 ** 2],
+}
+leaves, qsm = leafgen.generate_foliage_qsm_direct(qsm, target, leaf, 50, seed=1)
+leafgen.export_leaves_obj(leaves, "leaves.obj")
+```
+
+The arguments mirror LeafGen's: `target` uses LeafGen's field names, and the
+`fun_p*` entries are functions of relative height, relative distance along the
+sub-branch and compass direction. `prevent_intersections` and
+`oversampling_factor` match LeafGen's `PreventIntersections` and
+`OverSamplingFactor`.
+
+## How close is it to LeafGen?
+
+The port follows the original line by line, including behaviour that looks
+unintended but changes results, so that its output matches LeafGen's
+distributionally. Kept as in LeafGen v1.0.0, for example:
+
+- the tree bounding box adds the cylinder radius to both corners;
+- the "maximum petiole length" used to size the voxel grid is a squared length;
+- split cylinders get the relative-position step, not the cumulative value;
+- the mean leaf size of the `uniform` size distribution is `(b - a) / 2`;
+- the `nBins` options are tested under one field name and read under another;
+- leaf parent indices are mapped through the un-shuffled list (metadata only);
+- a leaf retried in the same voxel can be tested against the leaf neighbours
+  found for an earlier voxel.
+
+Differences that remain:
+
+- **Random numbers.** The port uses numpy's generator, so a run with a given
+  seed does not reproduce a MATLAB or Octave run leaf for leaf. Equivalence is
+  tested on distributions (below).
+- **Precision.** LeafGen keeps the QSM geometry in single precision. The port
+  rounds the QSM inputs to single precision, then computes in double.
+- **Speed.** The intersection tests are vectorised over neighbours, with an
+  exact pre-filter that skips cylinder-triangle pairs that cannot meet; the
+  true/false result is the same as the original loop. On LeafGen's example
+  tree a run takes about 13 s, against about 580 s for LeafGen in GNU Octave
+  10.3.0 on the same machine.
+- **`asin` of an argument above 1** (thin cylinders in the voxelization) is
+  complex in MATLAB and Octave; its use there resolves to the minimum of 3
+  ring points, which the port uses directly.
+
+## Validation
+
+The port was tested against LeafGen's own output with the test written for
+the Arborama calibration study before any result was seen. The scripts are in
+`validation/`; `validation/run_all.sh` repeats the whole test.
+
+**Reference.** LeafGen v1.0.0, unmodified in method, run in GNU Octave 10.3.0
+on LeafGen's example tree (`src/example-data/ExampleQSM.mat`) with the
+settings of the published demo script `main_qsm_direct.m` (de Wit
+inclination, uniform azimuth, normal leaf size, beta / Weibull / von Mises
+LADD, 50 m² of leaves), ten runs with seeds 1 to 10. Octave needed three kinds
+of syntax change, none touching the method; they are listed in
+`validation/octave/leafgen-v1.0.0-octave-compat.patch`:
+
+1. a string built with `"..." + "..."` inside an `assert` message;
+2. `lengthType == "..."` comparisons of character strings of different
+   lengths, replaced by `strcmp` (same result);
+3. `max(..., [], 'all')` and `min(..., [], 'all')`, replaced by the maximum
+   or minimum of the flattened array.
+
+No foliage output for these inputs is published with LeafGen (the repository
+and the Zenodo code record hold code and example inputs only), so the
+reference is the ten Octave runs.
+
+**Port.** Ten runs, seeds 101 to 110, same inputs and settings.
+
+**What is compared**, per run: leaf-area-weighted distributions of leaf
+centre height relative to tree height, horizontal distance of the leaf centre
+from the stem axis relative to crown radius, leaf normal inclination, leaf
+normal azimuth and single-leaf area; total leaf area; leaf count; the number
+of intersecting leaf pairs; leaf area per 0.5 m voxel.
+
+**Pass rule** (all must hold): every port run within 1% of the set total
+area; for each distribution, the KS statistic between pooled port and pooled
+reference leaves no larger than the 95th percentile of the 45 reference-pair
+statistics; for each distribution with a user-set target, the statistic
+between the pooled port leaves and the target no larger than the largest
+reference-run statistic; mean port leaf count within the range of the
+reference runs; median voxel correlation over the 100 port-reference pairs at
+least the 5th percentile of the 45 reference-pair correlations; no port run
+with more intersecting leaf pairs than the most in any reference run.
+
+### Result: pass (example tree, demo settings)
+
+| Check | Port | Reference | Limit | Pass |
+|---|---|---|---|---|
+| Total leaf area, largest deviation from 50 m² | 0.0054% | 0.0079% | ≤ 1% | yes |
+| KS, relative height (pooled port v pooled reference) | 0.0022 | 95th pct of pairs 0.0104 | ≤ 0.0104 | yes |
+| KS, relative distance from stem axis | 0.0020 | 0.0118 | ≤ 0.0118 | yes |
+| KS, normal inclination | 0.0066 | 0.0284 | ≤ 0.0284 | yes |
+| KS, normal azimuth | 0.0034 | 0.0166 | ≤ 0.0166 | yes |
+| KS, single-leaf area | 0.0057 | 0.0142 | ≤ 0.0142 | yes |
+| Target, relative height (beta 22, 3) | 0.0301 | largest run 0.0338 | ≤ 0.0338 | yes |
+| Target, inclination (de Wit 1, 2) | 0.0209 | 0.0442 | ≤ 0.0442 | yes |
+| Target, azimuth (uniform) | 0.0026 | 0.0123 | ≤ 0.0123 | yes |
+| Target, leaf area (normal 0.004, 0.00025², area-weighted) | 0.0042 | 0.0107 | ≤ 0.0107 | yes |
+| Mean leaf count | 12,506.3 | range 12,497 to 12,508 | inside range | yes |
+| Voxel leaf area correlation | median 0.9793 (100 pairs) | 5th pct of pairs 0.9759 | ≥ 0.9759 | yes |
+| Intersecting leaf pairs, most in a run | 0 | 0 | ≤ 0 | yes |
+
+Full numbers: `validation/results/demo_preregistered_10ref_10port.json`.
+
+Reading of the rule: "the port's realised leaves" in the target check is
+taken as the pooled port leaves, matching the pooled comparison in the KS
+check. Taken run by run instead (every port run no larger than the largest
+reference run), two checks would fail on this sample: relative height (one
+port run 0.0341 against 0.0338) and leaf area (one port run 0.0171 against
+0.0107). Under that reading, even two identical generators fail about half
+the time, since the largest of ten port runs exceeds the largest of ten
+reference runs with probability one half; the per-run values are in the
+results file.
+
+Definitions used by `validation/compare.py`: leaf centre is the area centroid
+of the leaf's triangles; tree height runs from the lowest to the highest
+cylinder end point of the QSM; the stem axis is the polyline through the
+branch-1 cylinders; crown radius is the largest horizontal distance of any
+cylinder end point from the stem axis (a per-tree constant, which does not
+change a KS statistic); voxels are 0.5 m cubes; intersecting pairs are found
+with an edge-triangle test independent of the port's code. The leaf-size
+target is written area-weighted (density proportional to a·f(a)) because the
+realised distribution is area-weighted.
+
+**Negative controls.** Two deliberately wrong versions of the port, ten runs
+each, are caught by the same test: leaves placed without intersection checks
+(2,357 to 2,487 intersecting pairs per run; fails) and uniform instead of de
+Wit inclination (KS 0.314 against 0.028; fails).
+(`validation/results/negctl_*.json`)
+
+**Supplementary, not part of the pass rule.** Ten more reference runs (seeds
+11 to 20) and thirty more port runs (seeds 111 to 140): the test still passes
+on 20 reference and 40 port runs. Per-run values compared by a two-sided
+Mann-Whitney test: leaf count p = 0.78, total area p = 0.77, target
+statistics p = 0.03 (relative height; port median 0.0315, reference 0.0306),
+0.61, 0.71 and 0.59. The relative-height value is not significant after a Holm
+correction over the six comparisons; the direct KS between pooled port and
+pooled reference heights is 0.0020 against a pair 95th percentile of 0.0104.
+Leaf area per 1 m height band agrees to within 0.1 m² in every band.
+(`validation/results/demo_supplementary_*.json`)
+
+### Not yet tested
+
+The Arborama calibration study also requires the same test on five Wytham
+Woods development trees with the study's F1 settings. That part has not been
+run: the development trees are not drawn yet and the F1 settings other than
+the spherical inclination are not fixed yet. `validation/compare.py --targets
+f1` holds the spherical inclination target for that run.
+
+## Tests
+
+```
+pip install -e ".[test]"
+pytest
+```
+
+## Credit
+
+- LeafGen code: Mönkkönen, P. (2025). InverseTampere/leafgen: Version 1.0.0.
+  Zenodo. doi:10.5281/zenodo.15518679. GPL-3.0-or-later.
+  https://github.com/InverseTampere/leafgen
+- LeafGen method: Mönkkönen, P., Van den Broeck, W., Ali-Löytty, S.,
+  Calders, K. and Raumonen, P. (2025). LeafGen: Leaf generation in 3D tree
+  models. *Methods in Ecology and Evolution* 16(8): 1733–1748.
+  doi:10.1111/2041-210X.70080
+- LeafGen's example tree, used in the validation and not included here, is
+  derived from the Wytham Woods data: Calders, K. et al. (2022). Terrestrial
+  laser scanning data Wytham Woods: individual trees and quantitative
+  structure models (QSMs). Zenodo. doi:10.5281/zenodo.7307956 (CC BY 4.0).
+- GNU Octave (https://octave.org) ran the reference.

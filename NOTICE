@@ -1,0 +1,54 @@
+leafgen-py
+==========
+
+leafgen-py is an unofficial Python port of part of LeafGen. It is not made,
+endorsed or checked by the LeafGen authors.
+
+Original work
+-------------
+
+LeafGen, a MATLAB package for generating foliage on 3D tree models.
+  Repository: https://github.com/InverseTampere/leafgen
+  Release ported: v1.0.0, commit 186efb82efe69fef190fa14625f0110ee4d857ba
+  (tag date 26 May 2025)
+  Code release: Mönkkönen, P. (2025). InverseTampere/leafgen: Version 1.0.0.
+  Zenodo. doi:10.5281/zenodo.15518679
+  Licence: GNU General Public License, version 3 or (at your option) any
+  later version (the notice at the top of every LeafGen source file; the
+  full text is in LICENSE).
+
+Method paper:
+  Mönkkönen, P., Van den Broeck, W., Ali-Löytty, S., Calders, K. and
+  Raumonen, P. (2025). LeafGen: Leaf generation in 3D tree models.
+  Methods in Ecology and Evolution 16(8): 1733-1748.
+  doi:10.1111/2041-210X.70080
+
+Please cite the paper and the LeafGen code release when you use this port.
+
+What this port contains
+-----------------------
+
+Every file in src/leafgen/ is a translation of LeafGen source files into
+Python, and so is a derivative work of LeafGen. The header of each file names
+the LeafGen files it was translated from. The port is distributed under the
+same licence, GPL-3.0-or-later.
+
+The validation scripts in validation/ run LeafGen itself. The file
+validation/octave/leafgen-v1.0.0-octave-compat.patch is a set of changes to
+LeafGen v1.0.0 that only let it run in GNU Octave; it is a modification of
+LeafGen and is also GPL-3.0-or-later.
+
+Example data
+------------
+
+LeafGen's example tree (src/example-data/ExampleQSM.mat in the LeafGen
+repository) is not included here. The validation scripts read it from a
+LeafGen checkout. It is derived from the Wytham Woods data:
+  Calders, K. et al. (2022). Terrestrial laser scanning data Wytham Woods:
+  individual trees and quantitative structure models (QSMs). Version 1.0.
+  Zenodo. doi:10.5281/zenodo.7307956 (CC BY 4.0)
+
+Port
+----
+
+Copyright (C) 2026 Tim Welch. Port licensed GPL-3.0-or-later.

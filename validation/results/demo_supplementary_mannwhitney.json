@@ -1,0 +1,48 @@
+{
+  "leaf_count": {
+    "port_median": 12504,
+    "ref_median": 12505,
+    "n_port": 40,
+    "n_ref": 20,
+    "mannwhitney_p": 0.7832577256731921
+  },
+  "total_area": {
+    "port_median": 50.001351294334064,
+    "ref_median": 50.001715697516225,
+    "n_port": 40,
+    "n_ref": 20,
+    "mannwhitney_p": 0.7717373281025144
+  },
+  "intersecting_pairs": {
+    "note": "all values equal",
+    "value": 0
+  },
+  "target_rel_height": {
+    "port_median": 0.03149427710480901,
+    "ref_median": 0.030620043559620447,
+    "n_port": 40,
+    "n_ref": 20,
+    "mannwhitney_p": 0.0349335098140418
+  },
+  "target_inclination": {
+    "port_median": 0.026757094553643113,
+    "ref_median": 0.0259422754125182,
+    "n_port": 40,
+    "n_ref": 20,
+    "mannwhitney_p": 0.6103032297169948
+  },
+  "target_azimuth": {
+    "port_median": 0.008044684183310002,
+    "ref_median": 0.008391669726426576,
+    "n_port": 40,
+    "n_ref": 20,
+    "mannwhitney_p": 0.7124934348972851
+  },
+  "target_leaf_area": {
+    "port_median": 0.008134480811781614,
+    "ref_median": 0.007771648742054271,
+    "n_port": 40,
+    "n_ref": 20,
+    "mannwhitney_p": 0.5885054001187238
+  }
+}
