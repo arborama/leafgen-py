@@ -215,10 +215,11 @@ Leaf area per 1 m height band agrees to within 0.1 m² in every band.
 
 The [five-tree procedure](validation/WYTHAM.md) uses the same checks on
 optimised run 1 for five Wytham development trees, with spherical inclination
-and tree-specific area targets. **The port did not pass the complete F1
-test.** Three of the five development trees passed after the neighbour
-correction. Both implementations fell short of the set area on two trees.
-See the [initial results and retest](validation/WYTHAM.md#development-results).
+and tree-specific area targets. **All five passed with the matched
+oversampling factor of eight.** The original factor of two left two trees
+below their area targets even after the neighbour correction. The demo
+uses its original settings. See the [development history](validation/WYTHAM.md)
+and [matched retest](validation/WYTHAM.md#matched-retest-results).
 
 ## Tests
 

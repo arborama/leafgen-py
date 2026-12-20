@@ -41,7 +41,10 @@ for the five verdicts. A missing summary means the test is incomplete.
 
 ## Development results
 
-21 December 2026. The port **did not pass** the complete validation.
+**Latest result.** [All five passed at factor eight](#matched-retest-results).
+The original results follow for comparison.
+
+21 December 2026. At the default factor of two the port **did not pass** the complete validation.
 The Nectar runs used GNU Octave 10.3.0, Python 3.12.15, NumPy 2.5.5,
 SciPy 1.18.1 and [LeafGen v1.0.0](https://doi.org/10.5281/zenodo.15518679).
 All runs used intersection prevention and LeafGen's default oversampling
@@ -108,3 +111,39 @@ the same verified raw files, and run
 The factor scales the proposed area budget, not the requested leaf area.
 The driver records it with the requested area in each output, locks the
 working directory to these settings and rejects mismatched comparisons.
+
+### Matched retest results
+
+All five development trees passed all 13 checks at factor eight. The
+original LeafGen reference remained at v1.0.0 with the same Octave syntax
+patch. The port retained the neighbour correction. Driver 13691b9 ran
+50 new Octave and 50 new Python cases on the same dedicated Nectar
+instance. Files under `results/wytham_<id>_factor8.json` retain every
+test statistic and threshold, with file names relative to the run root.
+
+| Tree | Target m² | Python m² | Octave m² | Largest Python error | Checks passed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 927e | 64.1640 | 64.1643–64.1680 | 64.1646–64.1680 | 0.0062% | 13/13 |
+| 416a | 103.6715 | 103.6719–103.6750 | 103.6716–103.6752 | 0.0034% | 13/13 |
+| 1390b | 85.6366 | 85.6366–85.6407 | 85.6372–85.6396 | 0.0048% | 13/13 |
+| 1179 | 37.4742 | 37.4749–37.4776 | 37.4743–37.4784 | 0.0089% | 13/13 |
+| 727 | 90.4675 | 90.4690–90.4710 | 90.4676–90.4709 | 0.0039% | 13/13 |
+
+The factor of eight supplies enough attempts even for the densest case
+in this sample. Python placed the leaves of 1390b after testing 143,011
+to 151,702 candidates, up to 88.91% of the available proposals. Tree 727
+used up to 24.75%. A lower budget can be exhausted after collision
+rejections even when Octave and Python agree closely. No output was
+rescaled. Both implementations stopped on reaching the original area.
+
+All 50 Python runs had zero intersecting pairs. Two reference runs had
+one pair each (1390b seed 8 and 416a seed 5). Verification checked the
+original QSM arrays, mesh area from triangle cross products, file seeds
+and settings. Rescoring with the pre-change comparison script reproduced
+every statistic, threshold and verdict. The factor field is new metadata.
+
+Use factor eight explicitly for this F1 configuration. The package default
+and published demo stay at two. The result covers the five development
+trees. It does not guarantee capacity on unseen trees. Record the realised
+area for each future simulation and flag a shortfall before using its
+foliage as truth. No confirmatory model or release was produced.
