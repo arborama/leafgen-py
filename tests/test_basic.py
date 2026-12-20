@@ -87,3 +87,23 @@ def test_spherical_inclination_mean():
     inc = np.arccos(np.clip(leaves.leaf_normal[:, 2], -1, 1))
     # spherical on [0, pi/2]: mean inclination 1 rad (57.3 degrees)
     assert abs(inc.mean() - 1.0) < 0.05
+
+
+def test_leaf_neighbours_refreshed_after_cylinder_rejection(monkeypatch):
+    """A collision in cell A, wood blocking B, then another retry in B."""
+    from leafgen import direct
+
+    cells = iter([(1, 1, 1)] + [(2, 1, 1)] * 6)
+    hits = iter([False, True, False] + [True] * 4)
+    q = example_qsm()
+    lm = LeafModelTriangle(DEMO_LEAF["vertices"], DEMO_LEAF["triangles"])
+    tested = []
+    monkeypatch.setattr(q, "to_voxels", lambda *args: direct.CubeVoxelization(*args))
+    monkeypatch.setattr(q, "block_triangle_intersection", lambda *args: next(hits))
+    monkeypatch.setattr(direct.CubeVoxelization, "get_coordinates", lambda self, p: next(cells))
+    monkeypatch.setattr(direct.CubeVoxelization, "get_neighbor_objects", lambda self, cc: [cc[0]])
+    monkeypatch.setattr(lm, "leaf_intersect", lambda candidates, tris: tested.append(candidates) or True)
+    direct.add_leaves_qsm(q, lm, np.ones((1, 3)), [1], np.array([[0., 1., 0.]]),
+                          np.array([[0., 0., 1.]]), np.zeros((1, 3)), np.zeros((1, 3)), 1.,
+                          np.random.default_rng(1))
+    assert tested == [[1], [2]]

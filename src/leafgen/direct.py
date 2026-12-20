@@ -170,7 +170,7 @@ def add_leaves_qsm(qsm: QSMBCylindrical, leaves: LeafModelTriangle, scale_f, par
         if area_acc >= total_leaf_area:
             break
         last_cc = None
-        compute_leaf_nei = True
+        leaf_cc = None
         it_used = n_tr + 1
         for it in range(1, n_tr + 2):
             origin = pet_end[i]
@@ -178,7 +178,6 @@ def add_leaves_qsm(qsm: QSMBCylindrical, leaves: LeafModelTriangle, scale_f, par
             nrm = leaf_normal[i]
             sc = scale_f[i]
             side = cross(d, nrm)
-            compute_nei = False
             if it > 1:
                 cfg = TRANSFORM_CONFIG[jt[it - 2]]
                 if np.any(cfg[0:3] != 1):
@@ -198,19 +197,16 @@ def add_leaves_qsm(qsm: QSMBCylindrical, leaves: LeafModelTriangle, scale_f, par
             cen = origin + half_len * sc[1] * d
             tris = leaves.triangles(origin, d, nrm, sc)
             cc = lvox.get_coordinates(cen)
-            if it == 1:
-                compute_nei = True
+            if cc != last_cc:
                 last_cc = cc
-            elif cc != last_cc:
-                compute_nei = True
-                last_cc = cc
-            if compute_nei:
                 cyl_nei = qvox.get_neighbor_objects(cc)
             if cyl_nei and qsm.block_triangle_intersection(cyl_nei, tris):
                 continue
-            if compute_nei or compute_leaf_nei:
+            # A previous retry can have entered this cell but hit wood before
+            # looking up leaves. Only reuse the list for the cell it came from.
+            if cc != leaf_cc:
                 leaf_nei = lvox.get_neighbor_objects(cc)
-                compute_leaf_nei = False
+                leaf_cc = cc
             if leaf_nei and leaves.leaf_intersect(leaf_nei, tris):
                 continue
             if safe_acos(float(nrm[2])) > math.pi / 2:
