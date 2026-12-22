@@ -41,8 +41,8 @@ for the five verdicts. A missing summary means the test is incomplete.
 
 ## Development results
 
-**Result of record.** [All five pass on pooled leaves and fail run by run](#run-of-record-named-before-it-ran),
-at factor eight. The development runs follow, the original ones first.
+**Result of record.** [All six trees pass on pooled leaves and fail run by run](#run-of-record-named-before-it-ran),
+the five Wytham trees at factor eight. The development runs follow, the original ones first.
 
 21 December 2026. At the default factor of two the port **did not pass** the complete validation.
 The Nectar runs used GNU Octave 10.3.0, Python 3.12.15, NumPy 2.5.5,
