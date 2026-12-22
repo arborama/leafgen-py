@@ -60,7 +60,7 @@ def convert(raw, dest):
     return n
 
 
-def verify_inputs(factor=2):
+def verify_inputs(factor=2, seeds=(1, 101)):
     rows = json.loads(Path("raw/pilot.json").read_text())
     if [r["id"] for r in rows] != PILOT or any(r["group"] != "development" for r in rows):
         raise ValueError("expected the five development trees only")
@@ -79,6 +79,8 @@ def verify_inputs(factor=2):
     stamp = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
     stamp["pilot"] = rows
     stamp["oversampling_factor"] = factor
+    if seeds != (1, 101):  # the first runs' records have no seeds field
+        stamp["first_seeds"] = {"octave": seeds[0], "python": seeds[1]}
     lock = Path("inputs.json")
     if lock.exists() and json.loads(lock.read_text()) != stamp:
         raise ValueError("changed inputs, use a fresh work directory")
@@ -97,12 +99,11 @@ def verify_inputs(factor=2):
     return rows
 
 
-def seed_run(row, seed, factor=2):
+def seed_run(row, seed, factor=2, ref=False):
     key = row["id"]
     folder = WORK / key
     qsm = folder / "qsm.mat"
     area = row["area"]
-    ref = seed < 100
     out = folder / (f"ref{seed:02}.mat" if ref else f"port{seed}.npz")
     temp = out.with_name("partial-" + out.name)
     if not out.exists():
@@ -181,10 +182,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepare", action="store_true")
     parser.add_argument("--factor", type=int, default=2, help="LeafGen OverSamplingFactor for both arms")
+    parser.add_argument("--ref-seed", type=int, default=1, help="first of the ten Octave seeds")
+    parser.add_argument("--port-seed", type=int, default=101, help="first of the ten Python seeds")
     args = parser.parse_args()
     if args.factor < 2:
         parser.error("factor must be an integer above one")
-    rows = verify_inputs(args.factor)
+    seeds = (args.ref_seed, args.port_seed)
+    rows = verify_inputs(args.factor, seeds)
     if args.prepare:
         return
     # Check the Octave installation before starting either batch.
@@ -195,10 +199,10 @@ def main():
     done = dict.fromkeys(PILOT, 0)
     with ThreadPoolExecutor(12) as ref, ThreadPoolExecutor(2) as port:
         tasks = [
-            pool.submit(seed_run, row, seed + offset, args.factor)
-            for pool, offset in ((ref, 0), (port, 100))
+            pool.submit(seed_run, row, first + i, args.factor, pool is ref)
+            for pool, first in zip((ref, port), seeds)
             for row in sorted(rows, key=lambda x: (x["id"] != "1390b", -x["area"]))
-            for seed in range(1, 11)
+            for i in range(10)
         ]
         for future in as_completed(tasks):
             row = future.result()

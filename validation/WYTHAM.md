@@ -147,3 +147,22 @@ and published demo stay at two. The result covers the five development
 trees. It does not guarantee capacity on unseen trees. Record the realised
 area for each future simulation and flag a shortfall before using its
 foliage as truth. No confirmatory model or release was produced.
+
+## Run of record, named before it ran
+
+23 December 2026. The factor of eight and the neighbour correction were both
+chosen after failures had been seen, and the runs that passed reused earlier
+seeds. The result of record is therefore one new run with seeds not used
+before: **Octave 301 to 310 and Python 401 to 410**, on the example tree at
+its published settings (factor two) and on the five Wytham trees at factor
+eight. The port's code is that of a3c1f17. Thresholds, trees, areas and
+targets are unchanged.
+
+The target check is read on the port's ten runs pooled (decided the same day,
+before this run). The run-by-run reading is published beside it. Whatever the
+run gives stands. Seeds are not replaced.
+
+```
+WORK=<dir> REF=301 PORT=401 validation/run_all.sh
+python -I validation/run_wytham.py --factor 8 --ref-seed 301 --port-seed 401
+```
