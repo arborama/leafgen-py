@@ -133,8 +133,9 @@ of syntax change, none touching the method; they are listed in
    or minimum of the flattened array.
 
 No foliage output for these inputs is published with LeafGen (the repository
-and the Zenodo code record hold code and example inputs only), so the
-reference is the ten Octave runs.
+and the Zenodo code record hold code and example inputs only, and the paper's
+one supporting file describes the distribution functions; checked 22 December
+2026), so the reference is the ten Octave runs.
 
 **Port.** Ten runs, seeds 101 to 110, same inputs and settings.
 
@@ -210,6 +211,15 @@ correction over the six comparisons; the direct KS between pooled port and
 pooled reference heights is 0.0020 against a pair 95th percentile of 0.0104.
 Leaf area per 1 m height band agrees to within 0.1 m² in every band.
 (`validation/results/demo_supplementary_*.json`)
+
+**Retest of seed 210.** An independent check of the initial port, with seeds 201
+to 210, found one intersecting leaf pair in seed 210. The failure repeats on that
+version (0e013d1) and is gone since the neighbour correction (a3c1f17): no run of
+the ten has an intersecting pair, and seeds 201 to 209 place the same leaves as
+before. The ten corrected runs pass all 13 checks against the ten Octave runs with
+the target check read on pooled leaves. Read run by run, three of the four targets
+fail (relative height, azimuth and leaf area). This is a development run
+(`validation/results/demo_seed210_retest.json`).
 
 ### Wytham Woods development test
 

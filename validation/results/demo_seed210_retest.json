@@ -1,0 +1,613 @@
+{
+  "label": "example tree, corrected port, development retest of port seeds 201-210",
+  "n_ref": 10,
+  "n_port": 10,
+  "ref_files": [
+    "ref_out/demo_seed01.mat",
+    "ref_out/demo_seed02.mat",
+    "ref_out/demo_seed03.mat",
+    "ref_out/demo_seed04.mat",
+    "ref_out/demo_seed05.mat",
+    "ref_out/demo_seed06.mat",
+    "ref_out/demo_seed07.mat",
+    "ref_out/demo_seed08.mat",
+    "ref_out/demo_seed09.mat",
+    "ref_out/demo_seed10.mat"
+  ],
+  "port_files": [
+    "port_fixed/demo_seed201.npz",
+    "port_fixed/demo_seed202.npz",
+    "port_fixed/demo_seed203.npz",
+    "port_fixed/demo_seed204.npz",
+    "port_fixed/demo_seed205.npz",
+    "port_fixed/demo_seed206.npz",
+    "port_fixed/demo_seed207.npz",
+    "port_fixed/demo_seed208.npz",
+    "port_fixed/demo_seed209.npz",
+    "port_fixed/demo_seed210.npz"
+  ],
+  "tree_z0": -11.628776550292969,
+  "tree_z1": 7.6887831890834555,
+  "crown_radius": 4.3847646407660115,
+  "total_area": {
+    "set": 50.0,
+    "port": [
+      50.00053610980559,
+      50.00121398644701,
+      50.00009837571776,
+      50.00209787761094,
+      50.002689448128784,
+      50.00280692820087,
+      50.001225888718295,
+      50.0001070835461,
+      50.00391440739963,
+      50.002424626488704
+    ],
+    "ref": [
+      50.00268901677178,
+      50.00396144601164,
+      50.000287646151136,
+      50.0010070126078,
+      50.00096977119705,
+      50.00328491514449,
+      50.00090738788114,
+      50.00098601650955,
+      50.001715697516225,
+      50.00196602503979
+    ],
+    "port_max_rel_dev": 7.828814799253791e-05,
+    "ref_max_rel_dev": 7.922892023273675e-05
+  },
+  "ks": {
+    "rel_height": {
+      "pooled_port_vs_ref": 0.0024668591090354908,
+      "ref_pairs_p95": 0.010393535546714539,
+      "ref_pairs_median": 0.0065445624212232545,
+      "ref_pairs_max": 0.01153396316379185,
+      "n_pairs": 45
+    },
+    "rel_stem_distance": {
+      "pooled_port_vs_ref": 0.0032196387381225877,
+      "ref_pairs_p95": 0.011848942790462712,
+      "ref_pairs_median": 0.007933409266494107,
+      "ref_pairs_max": 0.012961783184030407,
+      "n_pairs": 45
+    },
+    "inclination": {
+      "pooled_port_vs_ref": 0.0025061978974560972,
+      "ref_pairs_p95": 0.028388210075380872,
+      "ref_pairs_median": 0.015344663618470089,
+      "ref_pairs_max": 0.03226738921628658,
+      "n_pairs": 45
+    },
+    "azimuth": {
+      "pooled_port_vs_ref": 0.0023422640473266254,
+      "ref_pairs_p95": 0.01657667863561307,
+      "ref_pairs_median": 0.010444643976406931,
+      "ref_pairs_max": 0.019558110047507404,
+      "n_pairs": 45
+    },
+    "leaf_area": {
+      "pooled_port_vs_ref": 0.0024464458462868377,
+      "ref_pairs_p95": 0.01421533347215289,
+      "ref_pairs_median": 0.010173249298433579,
+      "ref_pairs_max": 0.016737119757002206,
+      "n_pairs": 45
+    }
+  },
+  "target": {
+    "rel_height": {
+      "port_pooled": 0.03012828487684971,
+      "port_runs": [
+        0.031593995014444376,
+        0.03180194020336946,
+        0.03241544839781507,
+        0.029355283454108094,
+        0.03209985443681984,
+        0.02997567184434491,
+        0.02790485859453884,
+        0.031825163097659925,
+        0.0344405157041936,
+        0.03161037833355762
+      ],
+      "ref_runs": [
+        0.03376641877554909,
+        0.03075004602215048,
+        0.03006053577017398,
+        0.029535165546528686,
+        0.032170782729516956,
+        0.028811660869776046,
+        0.030562218635679705,
+        0.02802778327879385,
+        0.02896979723214571,
+        0.029983097151567772
+      ],
+      "ref_max": 0.03376641877554909
+    },
+    "inclination": {
+      "port_pooled": 0.023379704663887835,
+      "port_runs": [
+        0.024271074278759297,
+        0.021447263924794457,
+        0.03193823305485738,
+        0.02441378944176814,
+        0.018208895094500632,
+        0.020015316275285966,
+        0.036672493688545804,
+        0.03652773764766948,
+        0.02238662787595308,
+        0.024861139544874622
+      ],
+      "ref_runs": [
+        0.03752654115842308,
+        0.03708295231092701,
+        0.01642419543696383,
+        0.02403508468462201,
+        0.020469265968204753,
+        0.04415537729775515,
+        0.027567171230392984,
+        0.025032568344325434,
+        0.026027231337397816,
+        0.0175021064223001
+      ],
+      "ref_max": 0.04415537729775515
+    },
+    "azimuth": {
+      "port_pooled": 0.002185947458166901,
+      "port_runs": [
+        0.005970544288085661,
+        0.004739154544716961,
+        0.008839428238046898,
+        0.004382929683410808,
+        0.005226062095047557,
+        0.01130143330395883,
+        0.00835295707094863,
+        0.006040239224700539,
+        0.005867480355189886,
+        0.013292435298870142
+      ],
+      "ref_runs": [
+        0.004253007844054468,
+        0.010371399838512041,
+        0.009231749754561702,
+        0.004633103740533384,
+        0.006067552030469853,
+        0.0074365214479715225,
+        0.008391669726426576,
+        0.012266029028206282,
+        0.009247570067880684,
+        0.005173675322604876
+      ],
+      "ref_max": 0.012266029028206282
+    },
+    "leaf_area": {
+      "port_pooled": 0.0024202020602960284,
+      "port_runs": [
+        0.00793710354398286,
+        0.007535735375079539,
+        0.014115445288272133,
+        0.011880028370439,
+        0.004728075849122382,
+        0.007475530904702321,
+        0.0076628613374018495,
+        0.006046257420426138,
+        0.006659359159467915,
+        0.0074612533035922635
+      ],
+      "ref_runs": [
+        0.00984497276849114,
+        0.007224766924198711,
+        0.005567639168728045,
+        0.010670829243498159,
+        0.008123050721423941,
+        0.006803899630871635,
+        0.008773539216444859,
+        0.006381494687663428,
+        0.008546329216571322,
+        0.0069403702900969755
+      ],
+      "ref_max": 0.010670829243498159
+    }
+  },
+  "leaf_count": {
+    "port": [
+      12500,
+      12502,
+      12516,
+      12506,
+      12498,
+      12506,
+      12502,
+      12499,
+      12499,
+      12496
+    ],
+    "ref": [
+      12507,
+      12497,
+      12498,
+      12506,
+      12508,
+      12498,
+      12500,
+      12498,
+      12507,
+      12506
+    ],
+    "port_mean": 12502.4,
+    "ref_min": 12497,
+    "ref_max": 12508,
+    "ref_mean": 12502.5
+  },
+  "voxel_corr": {
+    "cross_median": 0.978883778920953,
+    "n_cross": 100,
+    "ref_pairs_p05": 0.9759441960051267,
+    "ref_pairs_median": 0.978938525243326,
+    "n_ref_pairs": 45
+  },
+  "intersecting_pairs": {
+    "port": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ref": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ref_max": 0
+  },
+  "supplementary_height_band_area_1m": {
+    "port_mean": {
+      "11": 0.026178016835034634,
+      "12": 0.11485597265899086,
+      "13": 0.6266861654925693,
+      "14": 2.247565070461925,
+      "15": 6.8719158759366845,
+      "16": 10.822941377193924,
+      "17": 16.95077672221134,
+      "18": 11.588871584549294,
+      "19": 0.7519206878665877
+    },
+    "ref_mean": {
+      "11": 0.029507916483595614,
+      "12": 0.12454576279147522,
+      "13": 0.6174338746842494,
+      "14": 2.2836295742675423,
+      "15": 6.84521954463372,
+      "16": 10.848398792497505,
+      "17": 16.998762764862164,
+      "18": 11.495185530580622,
+      "19": 0.7590937326822156
+    }
+  },
+  "supplementary_elapsed_s": {
+    "port": [
+      4.789546012878418,
+      4.545323133468628,
+      4.711950063705444,
+      4.643381118774414,
+      4.581883907318115,
+      4.667225122451782,
+      4.590701103210449,
+      5.580348014831543,
+      5.486917018890381,
+      4.796396017074585
+    ],
+    "ref": [
+      572.208948135376,
+      575.1952879428864,
+      575.7546229362488,
+      580.4449028968811,
+      598.5992460250854,
+      581.5135569572449,
+      563.7221350669861,
+      573.1564629077911,
+      585.8233330249786,
+      587.4665570259094
+    ]
+  },
+  "checks": {
+    "total_area_within_1pct": true,
+    "ks_rel_height": true,
+    "ks_rel_stem_distance": true,
+    "ks_inclination": true,
+    "ks_azimuth": true,
+    "ks_leaf_area": true,
+    "target_rel_height": true,
+    "target_inclination": true,
+    "target_azimuth": true,
+    "target_leaf_area": true,
+    "leaf_count_mean_in_ref_range": true,
+    "voxel_corr": true,
+    "intersections": true
+  },
+  "pass": true,
+  "retest": {
+    "status": "development run, not the run of record",
+    "settings": {
+      "total_area_m2": 50,
+      "oversampling_factor": 2,
+      "port_seeds": [
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210
+      ],
+      "ref_seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "port_commit": "2764b44",
+    "prefix_commit": "0e013d1",
+    "fix_commit": "a3c1f17",
+    "example_qsm": {
+      "leafgen_commit": "186efb82efe69fef190fa14625f0110ee4d857ba",
+      "git_blob_sha1": "a97e4acdaa88203e1a682f47958eaf13dec9d558",
+      "sha256": "37bd4ac8b8de07993d81c63cf2a0244634f653ced03346350af93af4baf5b85f"
+    },
+    "software": {
+      "python": "3.12.14",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "readings_of_target_check": {
+      "pooled": {
+        "checks": {
+          "total_area_within_1pct": true,
+          "ks_rel_height": true,
+          "ks_rel_stem_distance": true,
+          "ks_inclination": true,
+          "ks_azimuth": true,
+          "ks_leaf_area": true,
+          "target_rel_height": true,
+          "target_inclination": true,
+          "target_azimuth": true,
+          "target_leaf_area": true,
+          "leaf_count_mean_in_ref_range": true,
+          "voxel_corr": true,
+          "intersections": true
+        },
+        "pass": true
+      },
+      "run_by_run": {
+        "checks": {
+          "total_area_within_1pct": true,
+          "ks_rel_height": true,
+          "ks_rel_stem_distance": true,
+          "ks_inclination": true,
+          "ks_azimuth": true,
+          "ks_leaf_area": true,
+          "target_rel_height": false,
+          "target_inclination": true,
+          "target_azimuth": false,
+          "target_leaf_area": false,
+          "leaf_count_mean_in_ref_range": true,
+          "voxel_corr": true,
+          "intersections": true
+        },
+        "pass": false,
+        "target_detail": {
+          "target_rel_height": {
+            "pass": false,
+            "port_run_max": 0.0344405157041936,
+            "ref_max": 0.03376641877554909,
+            "port_runs_over": [
+              {
+                "seed": 209,
+                "statistic": 0.0344405157041936
+              }
+            ]
+          },
+          "target_inclination": {
+            "pass": true,
+            "port_run_max": 0.036672493688545804,
+            "ref_max": 0.04415537729775515,
+            "port_runs_over": []
+          },
+          "target_azimuth": {
+            "pass": false,
+            "port_run_max": 0.013292435298870142,
+            "ref_max": 0.012266029028206282,
+            "port_runs_over": [
+              {
+                "seed": 210,
+                "statistic": 0.013292435298870142
+              }
+            ]
+          },
+          "target_leaf_area": {
+            "pass": false,
+            "port_run_max": 0.014115445288272133,
+            "ref_max": 0.010670829243498159,
+            "port_runs_over": [
+              {
+                "seed": 203,
+                "statistic": 0.014115445288272133
+              },
+              {
+                "seed": 204,
+                "statistic": 0.011880028370439
+              }
+            ]
+          }
+        }
+      }
+    },
+    "prefix_port": {
+      "port_files": [
+        "port_prefix/demo_seed201.npz",
+        "port_prefix/demo_seed202.npz",
+        "port_prefix/demo_seed203.npz",
+        "port_prefix/demo_seed204.npz",
+        "port_prefix/demo_seed205.npz",
+        "port_prefix/demo_seed206.npz",
+        "port_prefix/demo_seed207.npz",
+        "port_prefix/demo_seed208.npz",
+        "port_prefix/demo_seed209.npz",
+        "port_prefix/demo_seed210.npz"
+      ],
+      "intersecting_pairs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "readings_of_target_check": {
+        "pooled": {
+          "checks": {
+            "total_area_within_1pct": true,
+            "ks_rel_height": true,
+            "ks_rel_stem_distance": true,
+            "ks_inclination": true,
+            "ks_azimuth": true,
+            "ks_leaf_area": true,
+            "target_rel_height": true,
+            "target_inclination": true,
+            "target_azimuth": true,
+            "target_leaf_area": true,
+            "leaf_count_mean_in_ref_range": true,
+            "voxel_corr": true,
+            "intersections": false
+          },
+          "pass": false
+        },
+        "run_by_run": {
+          "checks": {
+            "total_area_within_1pct": true,
+            "ks_rel_height": true,
+            "ks_rel_stem_distance": true,
+            "ks_inclination": true,
+            "ks_azimuth": true,
+            "ks_leaf_area": true,
+            "target_rel_height": false,
+            "target_inclination": true,
+            "target_azimuth": false,
+            "target_leaf_area": false,
+            "leaf_count_mean_in_ref_range": true,
+            "voxel_corr": true,
+            "intersections": false
+          },
+          "pass": false,
+          "target_detail": {
+            "target_rel_height": {
+              "pass": false,
+              "port_run_max": 0.0344405157041936,
+              "ref_max": 0.03376641877554909,
+              "port_runs_over": [
+                {
+                  "seed": 209,
+                  "statistic": 0.0344405157041936
+                }
+              ]
+            },
+            "target_inclination": {
+              "pass": true,
+              "port_run_max": 0.036672493688545804,
+              "ref_max": 0.04415537729775515,
+              "port_runs_over": []
+            },
+            "target_azimuth": {
+              "pass": false,
+              "port_run_max": 0.013210590592250993,
+              "ref_max": 0.012266029028206282,
+              "port_runs_over": [
+                {
+                  "seed": 210,
+                  "statistic": 0.013210590592250993
+                }
+              ]
+            },
+            "target_leaf_area": {
+              "pass": false,
+              "port_run_max": 0.014115445288272133,
+              "ref_max": 0.010670829243498159,
+              "port_runs_over": [
+                {
+                  "seed": 203,
+                  "statistic": 0.014115445288272133
+                },
+                {
+                  "seed": 204,
+                  "statistic": 0.011880028370439
+                }
+              ]
+            }
+          }
+        }
+      },
+      "leaf_count": [
+        12500,
+        12502,
+        12516,
+        12506,
+        12498,
+        12506,
+        12502,
+        12499,
+        12499,
+        12496
+      ],
+      "total_area": [
+        50.00053610980559,
+        50.00121398644701,
+        50.00009837571776,
+        50.00209787761094,
+        50.002689448128784,
+        50.00280692820087,
+        50.001225888718295,
+        50.0001070835461,
+        50.00391440739963,
+        50.00225388757544
+      ]
+    },
+    "seed_210": {
+      "prefix_intersecting_pairs": 1,
+      "prefix_pair_zero_based": [
+        10250,
+        10347
+      ],
+      "fixed_intersecting_pairs": 0,
+      "first_differing_leaf_zero_based": 10347,
+      "leaves_with_different_geometry": 2149
+    },
+    "seeds_201_to_209": "leaf vertices identical before and after the fix"
+  }
+}
