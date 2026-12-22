@@ -10,6 +10,24 @@ their paper and code release (see [Credit](#credit)), not this port alone.
 
 Ported from LeafGen **v1.0.0** (commit `186efb82efe69fef190fa14625f0110ee4d857ba`).
 
+## Test result: pass on pooled leaves, fail run by run
+
+The port was tested against LeafGen itself on six trees: LeafGen's example tree
+and five from Wytham Woods, with ten runs of each program on each tree
+(23 December 2026, seeds named before the run). The result depends on how one
+of the checks, the leaves against the distributions they were asked to follow,
+is read:
+
+| Reading of the target check | Result |
+|---|---|
+| The port's ten runs pooled: the rule fixed before this run, after earlier runs had shown that the choice matters | **All six trees pass every check** |
+| Each run on its own | **All six trees fail this check.** 30 of 240 port statistics are larger than the largest of LeafGen's ten; two identical generators would give about 22 |
+
+The other checks do not depend on this choice, and all pass. On the Wytham
+trees both programs were run with an oversampling factor of eight. At LeafGen's
+default of two, both programs fell short of the leaf area asked for on two of
+the five, so the port did not pass there. Details and earlier failures: [validation/WYTHAM.md](validation/WYTHAM.md) and [Validation](#validation).
+
 ## Licence
 
 LeafGen is free software under the GNU General Public License, version 3 or
