@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Wytham development selection from Calders et al., Zenodo 7307956 (CC BY 4.0)."""
 
 import csv

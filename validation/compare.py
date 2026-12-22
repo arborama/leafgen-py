@@ -1,7 +1,9 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Validation test of leafgen-py against LeafGen's own output.
 
 Implements the test in the Arborama calibration pre-registration
-(docs/calibration/PREREGISTRATION.md, "LeafGen port and its validation"):
+(github.com/arborama/arborama, docs/calibration/PREREGISTRATION.md,
+"LeafGen port and its validation"):
 
 * total leaf area of every port run within 1% of the set total;
 * for each leaf-area-weighted distribution (leaf centre height relative to

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Port runs on LeafGen's example tree with the settings of main_qsm_direct.m.
 
 Usage: python -I validation/run_port_demo.py <leafgen src dir> <seed> <out.npz> [variant]

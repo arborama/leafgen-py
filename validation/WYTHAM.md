@@ -41,8 +41,8 @@ for the five verdicts. A missing summary means the test is incomplete.
 
 ## Development results
 
-**Latest result.** [All five passed at factor eight](#matched-retest-results).
-The original results follow for comparison.
+**Result of record.** [All five pass on pooled leaves and fail run by run](#run-of-record-named-before-it-ran),
+at factor eight. The development runs follow, the original ones first.
 
 21 December 2026. At the default factor of two the port **did not pass** the complete validation.
 The Nectar runs used GNU Octave 10.3.0, Python 3.12.15, NumPy 2.5.5,
@@ -90,7 +90,8 @@ area target, distribution, seed or threshold was adjusted.
 
 ## Development follow-up, 21 December 2026
 
-The original test remains recorded above. Section 7.1 fixes the area,
+The original test remains recorded above. Section 7.1 of the
+[pre-registration](https://github.com/arborama/arborama/blob/main/docs/calibration/PREREGISTRATION.md) fixes the area,
 inclination, trees and acceptance test. Implementation settings are
 recorded before A0. To test candidate exhaustion, use the published
 `OverSamplingFactor` option with **8 for both implementations on all
@@ -186,7 +187,8 @@ the largest of the ten Octave runs.
 | 927e | 4 | 2 | 2 | 0 |
 
 That is 30 of 240 (12.5%). Two identical generators would give about 1 in 11 (9%), since any one of eleven runs is equally
-likely to be the largest. The pass therefore depends on the pooled reading, as `Run of record` above says it would.
+likely to be the largest. The pass therefore depends on the pooled reading. With four targets to a tree, about 94% of
+trees would fail run by run even with identical generators, if the targets were independent.
 
 The other checks do not depend on that choice: leaf area is within 0.01% of the area set, mean leaf counts lie inside the Octave
 range, and no port run has an intersecting pair (the Octave runs have at most one).

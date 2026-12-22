@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Full validation test on LeafGen's example tree (demo settings).
 #
 #   WORK=<scratch dir> [REF=1 PORT=101] validation/run_all.sh     (REF, PORT: first of the ten seeds)

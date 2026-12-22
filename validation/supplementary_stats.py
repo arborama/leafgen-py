@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Supplementary diagnostics (not part of the pre-registered pass rule).
 
 Reads a compare.py result with more runs and tests, per quantity, whether the

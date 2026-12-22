@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Small synthetic checks of the validation inputs, never scored trees."""
 
 from pathlib import Path

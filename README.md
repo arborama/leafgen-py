@@ -20,13 +20,26 @@ is read:
 
 | Reading of the target check | Result |
 |---|---|
-| The port's ten runs pooled: the rule fixed before this run, after earlier runs had shown that the choice matters | **All six trees pass every check** |
+| The port's ten runs pooled. This rule was fixed before this run, after earlier runs had shown that the choice matters | **All six trees pass every check** |
 | Each run on its own | **All six trees fail this check.** 30 of 240 port statistics are larger than the largest of LeafGen's ten; two identical generators would give about 22 |
 
-The other checks do not depend on this choice, and all pass. On the Wytham
-trees both programs were run with an oversampling factor of eight. At LeafGen's
+Pooling is the easier reading, because ten runs together scatter less than one.
+Run by run, a perfect copy would usually fail too: with four targets to a tree,
+about 94% of trees would have at least one port run above LeafGen's largest,
+if the targets were independent.
+
+The other checks are read as written before any result, and all pass.
+On the Wytham trees both programs were run with an oversampling factor of eight. At LeafGen's
 default of two, both programs fell short of the leaf area asked for on two of
-the five, so the port did not pass there. Details and earlier failures: [validation/WYTHAM.md](validation/WYTHAM.md) and [Validation](#validation).
+the five, so the port did not pass there. Details and earlier failures:
+[validation/WYTHAM.md](validation/WYTHAM.md) and [Validation](#validation).
+
+**This is not yet a release.** The test was registered for the
+[Arborama calibration study](https://github.com/arborama/arborama/blob/main/docs/calibration/PREREGISTRATION.md),
+which says the reference outputs come out with the port's release and its
+Zenodo record. Neither exists yet, and the outputs are not in this repository.
+The scores are in `validation/results/record_*.json`, and the sha256 of all 120
+output files is in `validation/results/record_outputs.sha256`.
 
 ## Licence
 
@@ -99,7 +112,8 @@ sub-branch and compass direction. `prevent_intersections` and
 ## How close is it to LeafGen?
 
 The port follows LeafGen v1.0.0 closely. The distributional test below
-checks how closely the outputs agree. Behaviours retained include
+checks how closely the outputs agree. (The source files refer to this section as
+the notes.) Behaviours retained include
 
 - the tree bounding box adds the cylinder radius to both corners;
 - the "maximum petiole length" used to size the voxel grid is a squared length;
@@ -125,7 +139,8 @@ The following differences matter when reproducing the comparisons.
   exact pre-filter that skips cylinder-triangle pairs that cannot meet; the
   true/false result is the same as the original loop. On LeafGen's example
   tree a run takes about 13 s, against about 580 s for LeafGen in GNU Octave
-  10.3.0 on the same machine.
+  10.3.0 on the same machine. These are elapsed times: the Octave runs were ten
+  at once and the port's one after another, so the ratio is only a rough guide.
 - **`asin` of an argument above 1** (thin cylinders in the voxelization) is
   complex in MATLAB and Octave; its use there resolves to the minimum of 3
   ring points, which the port uses directly.
@@ -197,11 +212,11 @@ Reading of the rule: "the port's realised leaves" in the target check is
 taken as the pooled port leaves, matching the pooled comparison in the KS
 check. Taken run by run instead (every port run no larger than the largest
 reference run), two checks would fail on this sample: relative height (one
-port run 0.0341 against 0.0338) and leaf area (one port run 0.0171 against
-0.0107). Under that reading, even two identical generators fail about half
-the time, since the largest of ten port runs exceeds the largest of ten
-reference runs with probability one half; the per-run values are in the
-results file.
+port run 0.0341 against 0.0338) and leaf area (three port runs, up to 0.0171,
+against 0.0107). Under that reading, even two identical generators fail each
+target about half the time, since the largest of ten port runs exceeds the
+largest of ten reference runs with probability one half. The per-run values are
+in the results file.
 
 Definitions used by `validation/compare.py`: leaf centre is the area centroid
 of the leaf's triangles; tree height runs from the lowest to the highest
@@ -248,8 +263,8 @@ about 22. See [the record](validation/WYTHAM.md#run-of-record-named-before-it-ra
 
 The [five-tree procedure](validation/WYTHAM.md) uses the same checks on
 optimised run 1 for five Wytham development trees, with spherical inclination
-and tree-specific area targets. **All five passed with the matched
-oversampling factor of eight.** The original factor of two left two trees
+and tree-specific area targets. **All five passed, on pooled leaves, with
+the matched oversampling factor of eight.** The original factor of two left two trees
 below their area targets even after the neighbour correction. The demo
 uses its original settings. See the [development history](validation/WYTHAM.md)
 and [matched retest](validation/WYTHAM.md#matched-retest-results).

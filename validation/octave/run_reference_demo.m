@@ -1,3 +1,4 @@
+% SPDX-License-Identifier: GPL-3.0-or-later
 % Reference run of LeafGen v1.0.0 with the settings of the published demo
 % script src/main_qsm_direct.m, for the validation of leafgen-py.
 % srcdir is the src folder of a LeafGen v1.0.0 checkout with

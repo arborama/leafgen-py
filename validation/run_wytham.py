@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Run the five-tree development comparison. See WYTHAM.md for inputs and settings."""
 
 from concurrent.futures import ThreadPoolExecutor, as_completed

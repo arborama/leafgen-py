@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Small, fast checks of the port. The validation against LeafGen itself is
 in validation/ (it needs GNU Octave and LeafGen's example data)."""
 
