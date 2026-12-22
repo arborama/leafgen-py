@@ -166,3 +166,31 @@ run gives stands. Seeds are not replaced.
 WORK=<dir> REF=301 PORT=401 validation/run_all.sh
 python -I validation/run_wytham.py --factor 8 --ref-seed 301 --port-seed 401
 ```
+
+### Result: pass
+
+Finished 23 December 2026, 05:43 NZDT: 60 Octave 10.3.0 runs and 60 port runs, no seed replaced, no run repeated. The
+example tree and all five Wytham trees pass every check of the registered rule, with the target check read on the pooled
+leaves. The records are `results/record_demo.json` and `results/record_wytham_*.json`.
+
+**Run by run, every tree fails the target check.** The table counts the port runs, of ten, whose statistic is larger than
+the largest of the ten Octave runs.
+
+| Tree | Relative height | Inclination | Azimuth | Leaf area |
+|---|---|---|---|---|
+| Example | 2 | 1 | 0 | 2 |
+| 1179 | 1 | 2 | 1 | 1 |
+| 1390b | 2 | 1 | 2 | 0 |
+| 416a | 2 | 1 | 1 | 1 |
+| 727 | 0 | 0 | 2 | 0 |
+| 927e | 4 | 2 | 2 | 0 |
+
+That is 30 of 240 (12.5%). Two identical generators would give about 1 in 11 (9%), since any one of eleven runs is equally
+likely to be the largest. The pass therefore depends on the pooled reading, as `Run of record` above says it would.
+
+The other checks do not depend on that choice: leaf area is within 0.01% of the area set, mean leaf counts lie inside the Octave
+range, and no port run has an intersecting pair (the Octave runs have at most one).
+
+The driver stopped at its scoring step, because `compare.py` still accepted only the seeds of the first runs. All 100 Wytham
+runs were already queued and finished. The guard now also accepts the seeds named above, and the scores come from the unchanged
+rule. `summary.json` was therefore not written by the driver.

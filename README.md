@@ -221,6 +221,11 @@ the target check read on pooled leaves. Read run by run, three of the four targe
 fail (relative height, azimuth and leaf area). This is a development run
 (`validation/results/demo_seed210_retest.json`).
 
+**Run of record.** Ten new runs of each program, with seeds named before they ran (Octave 301 to 310, port 401 to 410), on
+this tree and on the five Wytham trees, 23 December 2026. All six trees pass with the target check read on pooled leaves. Read
+run by run, all six fail it: 30 of 240 port statistics exceed the largest Octave one, where two identical generators would give
+about 22. See [the record](validation/WYTHAM.md#run-of-record-named-before-it-ran).
+
 ### Wytham Woods development test
 
 The [five-tree procedure](validation/WYTHAM.md) uses the same checks on

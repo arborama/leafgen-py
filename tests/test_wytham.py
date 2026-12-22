@@ -50,7 +50,10 @@ def test_spherical_still_checks_other_targets():
 def test_require_all_seeds():
     with pytest.raises(ValueError, match="seeds"):
         compare.check_f1_seeds([{"seed": 1}] * 10, [{"seed": s} for s in range(101, 111)])
-    compare.check_f1_seeds([{"seed": s} for s in range(1, 11)], [{"seed": s} for s in range(101, 111)])
+    for r, p in ((1, 101), (301, 401)):
+        compare.check_f1_seeds([{"seed": r + i} for i in range(10)], [{"seed": p + i} for i in range(10)])
+    with pytest.raises(ValueError, match="seeds"):                          # the two sets may not be mixed
+        compare.check_f1_seeds([{"seed": 1 + i} for i in range(10)], [{"seed": 401 + i} for i in range(10)])
 
 
 def test_factor_and_area_must_match():

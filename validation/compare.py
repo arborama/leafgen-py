@@ -260,10 +260,13 @@ def intersecting_pairs(v: dict) -> int:
 
 
 # ------------------------------------------------------------------- main
+F1_SEEDS = ((1, 101), (301, 401))          # first seeds of the development runs and of the run of record (WYTHAM.md)
+
+
 def check_f1_seeds(refs, ports):
-    if (sorted(r["seed"] for r in refs) != list(range(1, 11))
-            or sorted(p["seed"] for p in ports) != list(range(101, 111))):
-        raise ValueError("F1 requires reference seeds 1–10 and port seeds 101–110")
+    got = sorted(r["seed"] for r in refs), sorted(p["seed"] for p in ports)
+    if got not in [(list(range(r, r + 10)), list(range(p, p + 10))) for r, p in F1_SEEDS]:
+        raise ValueError("F1 requires reference seeds 1–10 and port seeds 101–110, or 301–310 and 401–410 (run of record)")
 
 
 def check_f1_settings(runs, area):
