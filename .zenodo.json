@@ -1,0 +1,56 @@
+{
+  "title": "leafgen-py: an unofficial Python port of LeafGen's QSM direct method",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "description": "<p>This is an <strong>unofficial</strong> Python port of the QSM direct method of <a href=\"https://github.com/InverseTampere/leafgen\">LeafGen</a> v1.0.0, the MATLAB package for generating foliage on 3D tree models by Pietari Mönkkönen, Wouter Van den Broeck, Simo Ali-Löytty, Kim Calders and Pasi Raumonen. The method and the original code are theirs. The LeafGen authors did not make, endorse or check this port. Please cite their paper and code when you use it.</p>\n<p><strong>What it does.</strong> It takes a cylinder model of a tree's wood (a QSM) and places leaves on it to a chosen leaf area, size, angle and position. It needs Python with NumPy and SciPy, and no MATLAB.</p>\n<p><strong>How close it is to LeafGen.</strong> The port was tested against LeafGen v1.0.0, run in GNU Octave, on LeafGen's example tree and five Wytham Woods trees, with ten runs of each program on each tree. With the ten port runs pooled, all six trees pass. With each port run read on its own, no tree passes. The pooled reading was chosen after development runs had shown that single runs miss the leaf-angle target by a small margin. Please quote both results.</p>\n<p><strong>Limits.</strong> The leaves are simulated, not measured. LeafGen has moved on since v1.0.0 (v1.4.1, 23 December 2026), and nothing later than v1.0.0 is ported. That includes a correction to the maximum petiole length, which this port keeps as it was in v1.0.0.</p>\n<p><strong>Files.</strong></p>\n<ul>\n<li><code>leafgen-py-0.1.0.zip</code>: the source code, with the test, its results and the instructions. GPL-3.0-or-later.</li>\n<li><code>leafgen-py-0.1.0-reference-outputs.zip</code>: the 60 outputs of LeafGen and the 60 of the port that were compared, and the five Wytham cylinder models both programs were given. CC BY 4.0.</li>\n</ul>\n<p><strong>Data credit.</strong> The Wytham trees are from Calders et al. (2022), Terrestrial laser scanning data Wytham Woods: individual trees and quantitative structure models (QSMs), version 1.0, <a href=\"https://doi.org/10.5281/zenodo.7307956\">10.5281/zenodo.7307956</a>, CC BY 4.0. Changed here: only the cylinder fields LeafGen reads were kept, and simulated leaves were added. LeafGen's example tree is derived from the same data.</p>",
+  "creators": [
+    {
+      "name": "Welch, Tim",
+      "orcid": "0000-0002-9789-0630"
+    }
+  ],
+  "access_right": "open",
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "LeafGen",
+    "foliage",
+    "leaves",
+    "3D tree models",
+    "quantitative structure models",
+    "QSM",
+    "terrestrial laser scanning",
+    "Wytham Woods"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.15518679",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.1111/2041-210X.70080",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.7307956",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.25432652",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/arborama/leafgen-py/tree/v0.1.0",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ],
+  "references": [
+    "Mönkkönen, P., Van den Broeck, W., Ali-Löytty, S., Calders, K. and Raumonen, P. (2025). LeafGen: Leaf generation in 3D tree models. Methods in Ecology and Evolution 16(8): 1733-1748. https://doi.org/10.1111/2041-210X.70080",
+    "Mönkkönen, P. (2025). InverseTampere/leafgen: Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.15518679",
+    "Calders, K. et al. (2022). Terrestrial laser scanning data Wytham Woods: individual trees and quantitative structure models (QSMs). Version 1.0. Zenodo. https://doi.org/10.5281/zenodo.7307956"
+  ]
+}

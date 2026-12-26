@@ -38,6 +38,14 @@ validation/octave/leafgen-v1.0.0-octave-compat.patch is a set of changes to
 LeafGen v1.0.0 that only let it run in GNU Octave; it is a modification of
 LeafGen and is also GPL-3.0-or-later.
 
+Reference outputs
+-----------------
+
+The leaf sets that LeafGen and this port made for the validation are not in
+this repository. They come beside it in the Zenodo record, under CC BY 4.0
+(see validation/OUTPUTS.md). Those for the five Wytham trees, and the
+cylinder models with them, are made from the Wytham Woods data below.
+
 Example data
 ------------
 

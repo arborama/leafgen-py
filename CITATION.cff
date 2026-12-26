@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "Please cite the LeafGen paper and the LeafGen code release (see references) when you use this port, not the port alone."
+title: "leafgen-py: an unofficial Python port of LeafGen's QSM direct method"
+type: software
+authors:
+  - family-names: Welch
+    given-names: Tim
+    orcid: "https://orcid.org/0000-0002-9789-0630"
+version: 0.1.0
+repository-code: "https://github.com/arborama/leafgen-py"
+license: GPL-3.0-or-later
+keywords:
+  - LeafGen
+  - foliage
+  - leaves
+  - 3D tree models
+  - quantitative structure models
+  - terrestrial laser scanning
+abstract: >-
+  An unofficial Python port of the QSM direct method of LeafGen v1.0.0, the MATLAB package for generating foliage on
+  3D tree models by Mönkkönen, Van den Broeck, Ali-Löytty, Calders and Raumonen. It is not made, endorsed or checked by
+  the LeafGen authors. Tested against LeafGen on six trees: all six pass on pooled leaves, and none passes when each run
+  is read on its own.
+references:
+  - type: software
+    title: "InverseTampere/leafgen: Version 1.0.0"
+    authors:
+      - family-names: Mönkkönen
+        given-names: Pietari
+    version: 1.0.0
+    year: 2025
+    doi: 10.5281/zenodo.15518679
+    license: GPL-3.0-or-later
+    repository-code: "https://github.com/InverseTampere/leafgen"
+  - type: article
+    title: "LeafGen: Leaf generation in 3D tree models"
+    authors:
+      - family-names: Mönkkönen
+        given-names: P.
+      - family-names: Van den Broeck
+        given-names: W.
+      - family-names: Ali-Löytty
+        given-names: S.
+      - family-names: Calders
+        given-names: K.
+      - family-names: Raumonen
+        given-names: P.
+    journal: "Methods in Ecology and Evolution"
+    volume: 16
+    issue: 8
+    start: 1733
+    end: 1748
+    year: 2025
+    doi: 10.1111/2041-210X.70080

@@ -34,12 +34,24 @@ default of two, both programs fell short of the leaf area asked for on two of
 the five, so the port did not pass there. Details and earlier failures:
 [validation/WYTHAM.md](validation/WYTHAM.md) and [Validation](#validation).
 
-**This is not yet a release.** The test was registered for the
-[Arborama calibration study](https://github.com/arborama/arborama/blob/main/docs/calibration/PREREGISTRATION.md),
-which says the reference outputs come out with the port's release and its
-Zenodo record. Neither exists yet, and the outputs are not in this repository.
-The scores are in `validation/results/record_*.json`, and the sha256 of all 120
-output files is in `validation/results/record_outputs.sha256`.
+The scores are in `validation/results/record_*.json`. All 120 output files, 60
+from LeafGen and 60 from the port, come with this release on Zenodo, and their
+sha256 values are in `validation/results/record_outputs.sha256`.
+[validation/OUTPUTS.md](validation/OUTPUTS.md) says what is in them and how to
+score them again. The test was registered for the [Arborama calibration
+study](https://github.com/arborama/arborama/blob/main/docs/calibration/PREREGISTRATION.md).
+
+## Version
+
+This is 0.1.0, the first release. It ports LeafGen **v1.0.0** and nothing later.
+LeafGen has moved on since: its release of 23 December 2026 is
+[v1.4.1](https://github.com/InverseTampere/leafgen/releases/tag/v1.4.1), and
+none of its changes after v1.0.0 are here. For new work in MATLAB, use LeafGen
+itself.
+
+`leafgen.__version__` still reads `0.1.0.dev0`. The package's code is, byte for
+byte, the code that was tested, and the study records its sha256, so that line
+was left alone. `importlib.metadata.version("leafgen-py")` gives 0.1.0.
 
 ## Licence
 
@@ -81,6 +93,10 @@ functions, and the QSM export functions.
 
 ## Use
 
+```
+pip install .
+```
+
 ```python
 import numpy as np
 import leafgen
@@ -116,7 +132,12 @@ checks how closely the outputs agree. (The source files refer to this section as
 the notes.) Behaviours retained include
 
 - the tree bounding box adds the cylinder radius to both corners;
-- the "maximum petiole length" used to size the voxel grid is a squared length;
+- the "maximum petiole length" used to size the voxel grid is a squared length.
+  **This is an error in v1.0.0**, and LeafGen has corrected it (commit
+  [e25bbde4](https://github.com/InverseTampere/leafgen/commit/e25bbde4ee662d2d0c5904d3903fceec6a76ecce),
+  23 December 2026, in v1.4.1). The port keeps it, because v1.0.0 is what it was
+  tested against. Its effect: with petioles shorter than 1 m the grid's margin
+  round the tree is narrower than was meant;
 - split cylinders get the relative-position step, not the cumulative value;
 - the mean leaf size of the `uniform` size distribution is `(b - a) / 2`;
 - the `nBins` options are tested under one field name and read under another;
@@ -277,6 +298,8 @@ pytest
 ```
 
 ## Credit
+
+To cite the port itself, use `CITATION.cff`, together with LeafGen's paper and code:
 
 - LeafGen code: Mönkkönen, P. (2025). InverseTampere/leafgen: Version 1.0.0.
   Zenodo. doi:10.5281/zenodo.15518679. GPL-3.0-or-later.

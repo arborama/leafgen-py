@@ -1,0 +1,3 @@
+include CITATION.cff CHANGELOG.md
+graft validation
+global-exclude ._* *.py[cod]
