@@ -26,7 +26,8 @@ is read:
 Pooling is the easier reading, because ten runs together scatter less than one.
 Run by run, a perfect copy would usually fail too: with four targets to a tree,
 about 94% of trees would have at least one port run above LeafGen's largest,
-if the targets were independent.
+if the targets were independent. The registered text did not say which reading
+applies, and the study logs the choice as a departure from its rules (entry D3).
 
 The other checks are read as written before any result, and all pass.
 On the Wytham trees both programs were run with an oversampling factor of eight. At LeafGen's
@@ -47,7 +48,8 @@ This is 0.1.0, the first release. It ports LeafGen **v1.0.0** and nothing later.
 LeafGen has moved on since: its release of 23 December 2026 is
 [v1.4.1](https://github.com/InverseTampere/leafgen/releases/tag/v1.4.1), and
 none of its changes after v1.0.0 are here. For new work in MATLAB, use LeafGen
-itself.
+itself. Some of those changes correct errors of v1.0.0 that this port still has:
+see [How close is it to LeafGen?](#how-close-is-it-to-leafgen).
 
 `leafgen.__version__` still reads `0.1.0.dev0`. The package's code is, byte for
 byte, the code that was tested, and the study records its sha256, so that line
@@ -129,19 +131,35 @@ sub-branch and compass direction. `prevent_intersections` and
 
 The port follows LeafGen v1.0.0 closely. The distributional test below
 checks how closely the outputs agree. (The source files refer to this section as
-the notes.) Behaviours retained include
+the notes.)
+
+**Errors of v1.0.0 that the port keeps.** LeafGen had corrected all of these by
+v1.4.1. The port keeps them because v1.0.0 is what it was tested against:
+
+- the mean leaf size of the `uniform` size distribution is `(b - a) / 2`, where
+  `(a + b) / 2` is right. This changes how the leaf area is shared among the
+  cylinders, so do not use `uniform` leaf sizes with this port for new work;
+- a cylinder whose share of the leaf area is less than one mean leaf gets no
+  leaf, and the others lose the part left over. A larger oversampling factor
+  makes this loss smaller;
+- the "maximum petiole length" used to size the voxel grid is a squared length
+  (LeafGen's correction is commit
+  [e25bbde4](https://github.com/InverseTampere/leafgen/commit/e25bbde4ee662d2d0c5904d3903fceec6a76ecce),
+  23 December 2026). With petioles shorter than 1 m the grid's margin round the
+  tree is narrower than was meant, and with longer ones it is wider. Leaves
+  outside the grid are counted in the nearest edge voxel, so no neighbour is
+  missed;
+- the `nBins` options are tested under one field name and read under another;
+- leaf parent indices are mapped through the un-shuffled list, so `leaf_parent`
+  is not the leaf's real parent. The leaves themselves are not affected.
+
+LeafGen now also leaves the trunk (branch 1) without leaves unless told
+otherwise. v1.0.0 and this port put leaves on it.
+
+Other behaviours of v1.0.0 kept here include
 
 - the tree bounding box adds the cylinder radius to both corners;
-- the "maximum petiole length" used to size the voxel grid is a squared length.
-  **This is an error in v1.0.0**, and LeafGen has corrected it (commit
-  [e25bbde4](https://github.com/InverseTampere/leafgen/commit/e25bbde4ee662d2d0c5904d3903fceec6a76ecce),
-  23 December 2026, in v1.4.1). The port keeps it, because v1.0.0 is what it was
-  tested against. Its effect: with petioles shorter than 1 m the grid's margin
-  round the tree is narrower than was meant;
-- split cylinders get the relative-position step, not the cumulative value;
-- the mean leaf size of the `uniform` size distribution is `(b - a) / 2`;
-- the `nBins` options are tested under one field name and read under another;
-- leaf parent indices are mapped through the un-shuffled list (metadata only).
+- split cylinders get the relative-position step, not the cumulative value.
 
 The following differences matter when reproducing the comparisons.
 
@@ -149,7 +167,8 @@ The following differences matter when reproducing the comparisons.
   reuse behaviour. During Wytham validation two accepted leaves intersected
   earlier leaves that were missing from the search. From a3c1f17 the port
   checks which voxel the leaf list came from independently of the cylinder
-  list. The Octave reference keeps the original behaviour.
+  list. The Octave reference keeps the original behaviour, and so does LeafGen
+  v1.4.1.
 
 - **Random numbers.** The port uses numpy's generator, so a run with a given
   seed does not reproduce a MATLAB or Octave run leaf for leaf. Equivalence is
@@ -301,6 +320,8 @@ pytest
 
 To cite the port itself, use `CITATION.cff`, together with LeafGen's paper and code:
 
+- Parts of LeafGen that are ported here come from the earlier packages QSM-FaNNI
+  (Markku Åkerblom) and QSM-Blocks; see `NOTICE`.
 - LeafGen code: Mönkkönen, P. (2025). InverseTampere/leafgen: Version 1.0.0.
   Zenodo. doi:10.5281/zenodo.15518679. GPL-3.0-or-later.
   https://github.com/InverseTampere/leafgen

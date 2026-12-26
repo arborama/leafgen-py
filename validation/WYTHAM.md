@@ -168,7 +168,7 @@ WORK=<dir> REF=301 PORT=401 validation/run_all.sh
 python -I validation/run_wytham.py --factor 8 --ref-seed 301 --port-seed 401
 ```
 
-### Result: pass
+### Result: pass on pooled leaves, fail run by run
 
 Finished 23 December 2026, 05:43 NZDT: 60 Octave 10.3.0 runs and 60 port runs, no seed replaced, no run repeated. The
 example tree and all five Wytham trees pass every check of the registered rule, with the target check read on the pooled
