@@ -44,6 +44,8 @@ study](https://github.com/arborama/arborama/blob/main/docs/calibration/PREREGIST
 
 ## Version
 
+Version 0.1.0 is on Zenodo: [doi:10.5281/zenodo.25682257](https://doi.org/10.5281/zenodo.25682257).
+
 This is 0.1.0, the first release. It ports LeafGen **v1.0.0** and nothing later.
 LeafGen has moved on since: its release of 23 December 2026 is
 [v1.4.1](https://github.com/InverseTampere/leafgen/releases/tag/v1.4.1), and

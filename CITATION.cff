@@ -7,6 +7,7 @@ authors:
     given-names: Tim
     orcid: "https://orcid.org/0000-0002-9789-0630"
 version: 0.1.0
+doi: 10.5281/zenodo.25682257
 repository-code: "https://github.com/arborama/leafgen-py"
 license: GPL-3.0-or-later
 keywords:
